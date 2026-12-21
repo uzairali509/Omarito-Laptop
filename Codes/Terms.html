@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms & Conditions | OMARI.TO</title>
+    <meta name="description"
+        content="OMARI.TO Terms & Conditions — your acceptance, user responsibilities, intellectual property, limitations of liability, and contact information.">
+    <link rel="canonical" href="https://omaritoo.netlify.app/terms">
+    <meta property="og:title" content="Terms & Conditions | OMARI.TO">
+    <meta property="og:description"
+        content="Terms governing your use of OMARI.TO, including social media integrations, intellectual property, and disclaimers.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://omaritoo.netlify.app/terms">
+    <meta property="og:image" content="https://omaritoo.netlify.app/Public/Images/Logo.png">
+
+    <link rel="stylesheet" href="/Codes/style.css">
+    <link rel="icon" href="/Public/Images/Logo.png">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="top-navbar">
+        <div class="logo">
+            <a href="/">
+                <img src="/Public/Images/Logo.png" width="50">
+                <span class="brand-name">omari<span class="dot">.</span>to</span>
+            </a>
+        </div>
+
+        <ul class="nav-links">
+            <a href="/Codes/Login.html" id="loginLink" style="display: flex;">
+                <li>Login</li>
+            </a>
+
+            <a href="/Codes/About.html">
+                <li>About</li>
+            </a>
+            <a href="/about">
+                <li>About Us</li>
+            </a>
+            <a href="/privacy">
+                <li>Privacy Policy</li>
+            </a>
+            <li>Favorite</li>
+            <div class="nav-notification-toggle" id="navNotificationBox" style="position: relative; display: none;">
+                <button class="notification-btn" id="notificationBtn" aria-label="Notifications"
+                    onclick="toggleNotificationPanel()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span class="notification-badge" id="notificationBadge" style="display: none;">0</span>
+                </button>
+                <div class="notification-panel" id="notificationPanel" style="display: none;">
+                    <div class="notification-header">
+                        <h3>NOTIFICATIONS</h3>
+                        <a href="/Codes/updates.html" class="see-all-link">SEE ALL UPDATES</a>
+                    </div>
+                    <div class="notification-list" id="notificationList">
+                        <div class="notification-empty">No new updates</div>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-profile-toggle" id="navProfileBox" style="display: none;" onclick="toggleProfilePanel()">
+                <img id="navProfileImg" src="/Public/Images/default-user.png">
+                <span id="navUserName"></span>
+            </div>
+        </ul>
+    </nav>
+
+    <!-- ELECTRIC CURSOR -->
+    <div class="electric-cursor"></div>
+    <canvas id="lightningCanvas"></canvas>
+
+    <!-- SIDE BUTTONS -->
+    <div class="side-buttons">
+        <a href="https://www.tiktok.com/@omari.to/live?lang=en" target="_blank"><button class="side-btn">Tikok
+                Live</button></a>
+        <a
+            onclick="openJourney('https://www.tiktok.com/@omari.to','Join the Official Community','Now click and join the group of Omari.to news and stay connected with the world.')"><button
+                class="side-btn">Join Group</button></a>
+    </div>
+
+    <!-- BOTTOM MENU -->
+    <nav class="bottom-navbar">
+        <div class="menu-toggle" id="menuToggle">☰</div>
+        <div class="menu" id="menu">
+            <ul class="menu-links" id="mainMenu">
+                <li class="active">Omarito.World</li>
+                <li>Omarito.Wow</li>
+                <li>Omarito.Chef</li>
+                <li id="charactersBtn">Characters →</li>
+                <li id="yearBtn">Year →</li>
+                <li id="eventBtn">Special Events →</li>
+                <li id="emailBtn">Get Email →</li>
+                <li id="songsBtn"><i class="fa-solid fa-music"></i> Songs →</li>
+                <li id="locationBtn">Get Destination →</li>
+                <li id="visitBtn">Visited Places →</li>
+                <a href="/Codes/About.html">
+                    <li>More with us →</li>
+                </a>
+            </ul>
+
+            <div class="social-links">
+                <a id="tiktokBtn">TikTok</a>
+                <a href="https://youtube.com/@Omari_to" target="_blank">Youtube</a>
+                <a id="instagramBtn">Instagram</a>
+                <a id="facebookBtn">Facebook</a>
+                <a href="https://www.threads.com/@omari.too" target="_blank">Threads</a>
+                <a href="https://www.snapchat.com/@omari-to" target="_blank">Snapchat</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== TERMS & CONDITIONS ===== -->
+    <main class="legal-page" id="top">
+        <header class="legal-header">
+            <span class="page-kicker">Terms &amp; Conditions</span>
+            <h1>Terms &amp; Conditions</h1>
+            <p>These Terms &amp; Conditions ("Terms") govern your use of omaritoo.netlify.app and the services provided
+                by OMARI.TO ("we", "us", "our"). By accessing or using the Website, you agree to these Terms. If you do
+                not agree, please do not use the Website.</p>
+        </header>
+
+        <div class="legal-meta">
+            <strong>Last Updated:</strong> December 21, 2026 &nbsp;|&nbsp;
+            <strong>Contact:</strong>
+            <a href="mailto:omarito@qstar.kz">omarito@qstar.kz</a>
+        </div>
+
+        <div class="legal-layout">
+            <!-- Table of Contents -->
+            <nav class="legal-toc" aria-label="On this page">
+                <h3><i class="fa-solid fa-list"></i> Contents</h3>
+                <ul>
+                    <li><a href="#section-1">1. Introduction</a></li>
+                    <li><a href="#section-2">2. Acceptance of Terms</a></li>
+                    <li><a href="#section-3">3. About OMARI.TO</a></li>
+                    <li><a href="#section-4">4. Website Services</a></li>
+                    <li><a href="#section-5">5. User Responsibilities</a></li>
+                    <li><a href="#section-6">6. Acceptable Use Policy</a></li>
+                    <li><a href="#section-7">7. Social Media Integrations</a></li>
+                    <li><a href="#section-8">8. TikTok Integration</a></li>
+                    <li><a href="#section-9">9. YouTube Integration</a></li>
+                    <li><a href="#section-10">10. Third-Party Services</a></li>
+                    <li><a href="#section-11">11. Intellectual Property</a></li>
+                    <li><a href="#section-12">12. Copyright and Trademarks</a></li>
+                    <li><a href="#section-13">13. User-Generated Content</a></li>
+                    <li><a href="#section-14">14. Accuracy of Statistics and Information</a></li>
+                    <li><a href="#section-15">15. API Availability and Limitations</a></li>
+                    <li><a href="#section-16">16. Service Availability</a></li>
+                    <li><a href="#section-17">17. Prohibited Activities</a></li>
+                    <li><a href="#section-18">18. Limitation of Liability</a></li>
+                    <li><a href="#section-19">19. Disclaimer of Warranties</a></li>
+                    <li><a href="#section-20">20. External Websites</a></li>
+                    <li><a href="#section-21">21. Suspension and Termination</a></li>
+                    <li><a href="#section-22">22. Changes to These Terms</a></li>
+                    <li><a href="#section-23">23. Governing Law</a></li>
+                    <li><a href="#section-24">24. Contact Information</a></li>
+                </ul>
+            </nav>
+
+            <!-- Content -->
+            <div class="legal-content" id="termsContent">
+                <section id="section-1">
+                    <h2><i class="fa-solid fa-file-contract"></i> 1. Introduction</h2>
+                    <p>These Terms &amp; Conditions form a binding agreement between you and OMARI.TO. They cover your
+                        use of the Website and all content, features, and services made available through it.</p>
+                    <p>OMARI.TO is a fan hub and creator-discovery platform centered on TikTok creator
+                        <strong>@omari.to</strong> (Omar Aliyev, Almaty, Kazakhstan) and related creator content.</p>
+                </section>
+
+                <section id="section-2">
+                    <h2><i class="fa-solid fa-check-double"></i> 2. Acceptance of Terms</h2>
+                    <p>By accessing or using OMARI.TO, you accept and agree to be bound by these Terms. If you create an
+                        account, you also agree to provide accurate information and to keep your account credentials
+                        confidential.</p>
+                    <p>If you are using the Website on behalf of an organization, you represent that you have authority
+                        to bind that organization to these Terms.</p>
+                </section>
+
+                <section id="section-3">
+                    <h2><i class="fa-solid fa-building"></i> 3. About OMARI.TO</h2>
+                    <p>OMARI.TO is <strong>an independent platform</strong>. It is <strong>not owned, operated,
+                        sponsored, or endorsed by TikTok, YouTube, Google, or any other social-media platform</strong>,
+                    and no official partnership with those platforms exists.</p>
+                    <p>The Website displays public videos, creator profiles, and publicly reported follower/like
+                        statistics to help visitors explore creators and their content.</p>
+                </section>
+
+                <section id="section-4">
+                    <h2><i class="fa-solid fa-layer-group"></i> 4. Website Services</h2>
+                    <p>OMARI.TO provides the following services, as actually implemented on the Website:</p>
+                    <ul>
+                        <li>Public TikTok creator profiles and videos</li>
+                        <li>Public YouTube channel videos (@Omari_to)</li>
+                        <li>Latest videos and video playback</li>
+                        <li>Publicly reported follower and like statistics</li>
+                        <li>Likes and engagement information on public videos</li>
+                        <li>Video performance details (views, likes, where available)</li>
+                        <li>Creator ranking information (TikTok world, Asia, and Kazakhstan rankings)</li>
+                        <li>Creator discovery through videos and profiles</li>
+                        <li>Account registration, login (including optional Google/TikTok login), and profile management</li>
+                        <li>Message submission for logged-in users</li>
+                    </ul>
+                    <p>Features described as "upcoming" anywhere on the Website are not yet operational.</p>
+                </section>
+
+                <section id="section-5">
+                    <h2><i class="fa-solid fa-user"></i> 5. User Responsibilities</h2>
+                    <p>You are responsible for:</p>
+                    <ul>
+                        <li>Keeping your account login information secure</li>
+                        <li>All activity that occurs under your account</li>
+                        <li>Providing accurate information when you register or update your profile</li>
+                        <li>Using the Website only in accordance with these Terms and applicable law</li>
+                    </ul>
+                    <p>You must be at least 13 years old to use OMARI.TO. By using the Website you represent that you
+                        meet this age requirement.</p>
+                </section>
+
+                <section id="section-6">
+                    <h2><i class="fa-solid fa-balance-scale"></i> 6. Acceptable Use Policy</h2>
+                    <p>You agree not to use OMARI.TO to:</p>
+                    <ul>
+                        <li>Violate any law or the rights of any third party</li>
+                        <li>Impersonate another person or entity</li>
+                        <li>Interfere with, disrupt, or attempt to gain unauthorized access to the Website or its
+                            servers</li>
+                        <li>Scrape, crawl, or otherwise automate collection of data from the Website in a way that
+                            burdens or disrupts it</li>
+                        <li>Post, upload, or distribute unlawful, harmful, threatening, abusive, or obscene content</li>
+                        <li>Use the Website for any commercial purpose without our permission</li>
+                    </ul>
+                </section>
+
+                <section id="section-7">
+                    <h2><i class="fa-solid fa-share-nodes"></i> 7. Social Media Integrations</h2>
+                    <p>OMARI.TO integrates with TikTok and YouTube to display public content. Your use of those
+                        integrations is subject to the terms and policies of the respective platforms. OMARI.TO does not
+                        control those platforms and is not responsible for their content, features, or policies.</p>
+                </section>
+
+                <section id="section-8">
+                    <h2><i class="fa-brands fa-tiktok"></i> 8. TikTok Integration</h2>
+                    <p>OMARI.TO displays public TikTok videos, profiles, and statistics for creator accounts. TikTok,
+                    the TikTok logo, and related marks are trademarks of TikTok Inc. OMARI.TO is not sponsored,
+                    endorsed, or operated by TikTok.</p>
+                    <p>TikTok content shown on OMARI.TO remains subject to TikTok's Terms of Service and Community
+                        Guidelines. OMARI.TO does not host TikTok videos; it links to or embeds publicly available
+                        content.</p>
+                </section>
+
+                <section id="section-9">
+                    <h2><i class="fa-brands fa-youtube"></i> 9. YouTube Integration</h2>
+                    <p>OMARI.TO displays public videos from the official YouTube channel <strong>@Omari_to</strong>.
+                    YouTube and the YouTube logo are trademarks of Google LLC. OMARI.TO is not sponsored, endorsed, or
+                    operated by Google or YouTube.</p>
+                    <p>Where the YouTube Data API is used, the API key is kept server-side and is not exposed in your
+                    browser. YouTube content remains subject to YouTube's Terms of Service and API Services Terms of
+                    Service.</p>
+                </section>
+
+                <section id="section-10">
+                    <h2><i class="fa-solid fa-network-wired"></i> 10. Third-Party Services</h2>
+                    <p>OMARI.TO may use third-party services to operate, including hosting, content-delivery networks,
+                    mapping, fonts, and icons. These providers may receive standard technical information (such as your
+                    IP address) as part of delivering their services, as described in our Privacy Policy.</p>
+                    <p>OMARI.TO is not responsible for the content, accuracy, privacy practices, or policies of
+                    third-party services.</p>
+                </section>
+
+                <section id="section-11">
+                    <h2><i class="fa-solid fa-copyright"></i> 11. Intellectual Property</h2>
+                    <p>All original content on OMARI.TO — including the Website design, text, graphics, logos, and
+                    software — is owned by OMARI.TO or its licensors and is protected by copyright and other laws.</p>
+                    <p>You may view and use the Website for personal, non-commercial purposes. You may not reproduce,
+                    modify, distribute, or create derivative works of the Website's original content without our
+                    permission.</p>
+                </section>
+
+                <section id="section-12">
+                    <h2><i class="fa-solid fa-trademark"></i> 12. Copyright and Trademarks</h2>
+                    <p><strong>OMARI.TO branding:</strong> "OMARI.TO", the OMARI.TO name and logo are branding of
+                    OMARI.TO.</p>
+                    <p><strong>Third-party trademarks:</strong> TikTok, YouTube, Google, Instagram, Facebook, and all
+                    other platform names and logos are trademarks of their respective owners. Their use on OMARI.TO is
+                    for identification purposes only and does not imply endorsement or affiliation.</p>
+                    <p><strong>Creator content:</strong> OMARI.TO does <strong>not</strong> claim ownership of
+                    creators' videos, music, images, or other content. All creator content remains the property of its
+                    respective creators.</p>
+                    <p>OMARI.TO respects intellectual-property rights. If you believe content on the Website infringes
+                    your copyright, see Section 24 for how to contact us.</p>
+                </section>
+
+                <section id="section-13">
+                    <h2><i class="fa-solid fa-pen-nib"></i> 13. User-Generated Content</h2>
+                    <p>When you submit a message through the Website while logged in, you retain ownership of that
+                    content. By submitting it, you grant OMARI.TO a limited license to store, display, and operate the
+                    messaging feature as described in our Privacy Policy.</p>
+                    <p>You are solely responsible for the content you submit. Do not submit content you do not have the
+                    right to share.</p>
+                </section>
+
+                <section id="section-14">
+                    <h2><i class="fa-solid fa-chart-line"></i> 14. Accuracy of Statistics and Information</h2>
+                    <p>Follower counts, like totals, view counts, rankings, and other statistics displayed on OMARI.TO
+                    come from public sources and third-party platforms. We do not guarantee that these figures are
+                    accurate, complete, current, or identical to the figures reported by TikTok, YouTube, or any other
+                    platform.</p>
+                    <p>Statistics may:</p>
+                    <ul>
+                        <li>Change at any time without notice</li>
+                        <li>Be delayed or temporarily unavailable</li>
+                        <li>Differ from platform-reported figures</li>
+                    </ul>
+                    <p>OMARI.TO is not responsible for decisions you make based on statistics shown on the Website.</p>
+                </section>
+
+                <section id="section-15">
+                    <h2><i class="fa-solid fa-plug"></i> 15. API Availability and Limitations</h2>
+                    <p>OMARI.TO relies on public data and third-party APIs/services that are outside our control. These
+                    services may change, become unavailable, impose rate limits, or restrict access at any time without
+                    notice. As a result, features on OMARI.TO may be limited, delayed, or discontinued without notice,
+                    and we accept no liability for such unavailability.</p>
+                </section>
+
+                <section id="section-16">
+                    <h2><i class="fa-solid fa-server"></i> 16. Service Availability</h2>
+                    <p>OMARI.TO is provided "as is" and "as available." We strive to keep the Website running, but we
+                    do not guarantee that it will always be available, error-free, or uninterrupted. We may suspend or
+                    modify the Website or any feature at any time without notice.</p>
+                </section>
+
+                <section id="section-17">
+                    <h2><i class="fa-solid fa-triangle-exclamation"></i> 17. Prohibited Activities</h2>
+                    <p>You may not use OMARI.TO to:</p>
+                    <ul>
+                        <li>Harass, abuse, or harm others</li>
+                        <li>Infringe intellectual-property or other rights</li>
+                        <li>Distribute malware, viruses, or harmful code</li>
+                        <li>Attempt to reverse-engineer or interfere with the Website</li>
+                        <li>Use the Website for fraudulent, deceptive, or illegal purposes</li>
+                    </ul>
+                    <p>We may suspend or terminate access for violations of these Terms.</p>
+                </section>
+
+                <section id="section-18">
+                    <h2><i class="fa-solid fa-shield-halved"></i> 18. Limitation of Liability</h2>
+                    <p>To the fullest extent permitted by law, OMARI.TO and its operators are not liable for any
+                    indirect, incidental, special, consequential, or punitive damages, or for any loss of profits,
+                    data, or use, arising out of or related to your use of the Website.</p>
+                    <p>OMARI.TO's total liability for any claim arising under these Terms is limited to the greatest
+                    extent permitted by applicable law.</p>
+                </section>
+
+                <section id="section-19">
+                    <h2><i class="fa-solid fa-circle-question"></i> 19. Disclaimer of Warranties</h2>
+                    <p>The Website and all content are provided "as is" and "as available," without warranties of any
+                    kind, express or implied, including warranties of merchantability, fitness for a particular purpose,
+                    non-infringement, or accuracy. OMARI.TO does not guarantee that the Website will meet your
+                    requirements or that statistics shown are accurate.</p>
+                </section>
+
+                <section id="section-20">
+                    <h2><i class="fa-solid fa-external-link-alt"></i> 20. External Websites</h2>
+                    <p>OMARI.TO may contain links to TikTok, YouTube, Instagram, Facebook, Threads, Snapchat, and other
+                    external websites. We do not control those sites and are not responsible for their content or
+                    practices. Your use of them is at your own risk and subject to their own terms.</p>
+                </section>
+
+                <section id="section-21">
+                    <h2><i class="fa-solid fa-user-slash"></i> 21. Suspension and Termination</h2>
+                    <p>We may suspend or terminate your account or access to the Website at our discretion, without
+                    notice, for any reason, including violation of these Terms. Upon termination, your right to use the
+                    Website ends immediately.</p>
+                </section>
+
+                <section id="section-22">
+                    <h2><i class="fa-solid fa-pen"></i> 22. Changes to These Terms</h2>
+                    <p>We may revise these Terms from time to time. When we do, we will update the "Last Updated" date
+                    at the top of this page. Your continued use of the Website after changes are posted means you accept
+                    the revised Terms.</p>
+                </section>
+
+                <section id="section-23">
+                    <h2><i class="fa-solid fa-gavel"></i> 23. Governing Law</h2>
+                    <p>These Terms are governed by and construed in accordance with the laws applicable to OMARI.TO,
+                    without regard to conflict-of-law principles. Any dispute relating to these Terms or the Website
+                    shall be resolved in the courts having jurisdiction over OMARI.TO's place of operation.</p>
+                </section>
+
+                <section id="section-24">
+                    <h2><i class="fa-solid fa-envelope"></i> 24. Contact Information</h2>
+                    <p>If you have questions about these Terms, wish to report a copyright infringement, or want to
+                    request removal of content, contact us at:</p>
+                    <ul>
+                        <li><strong>Email:</strong> <a href="mailto:omarito@qstar.kz">omarito@qstar.kz</a></li>
+                        <li><strong>Website:</strong> <a href="/">omaritoo.netlify.app</a></li>
+                    </ul>
+                    <div class="legal-note">
+                        <strong>Copyright removal:</strong> To report a copyright-infringing work, please provide
+                        sufficient detail to identify the work, its location on the Website, and your contact
+                        information. We will review valid requests in accordance with applicable law.
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <script src="/Codes/script.js"></script>
+    <script>
+        // Table of Contents highlighting + smooth scroll
+        (function () {
+            try {
+                var tocLinks = document.querySelectorAll('.legal-toc ul li a');
+                var sections = [];
+                tocLinks.forEach(function (link) {
+                    var id = link.getAttribute('href').slice(1);
+                    var el = document.getElementById(id);
+                    if (el) sections.push({ el: el, link: link, id: id });
+                });
+
+                function onScroll() {
+                    var y = window.pageYOffset + 140;
+                    var current = sections[0];
+                    sections.forEach(function (item) {
+                        if (item.el.offsetTop <= y) current = item;
+                    });
+                    tocLinks.forEach(function (l) { l.classList.remove('active'); });
+                    if (current && current.link) current.link.classList.add('active');
+                }
+
+                tocLinks.forEach(function (link) {
+                    link.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        var el = document.getElementById(link.getAttribute('href').slice(1));
+                        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    });
+                });
+
+                window.addEventListener('scroll', onScroll);
+                onScroll();
+
+                // Back to top
+                var btn = document.getElementById('backToTop');
+                if (btn) {
+                    window.addEventListener('scroll', function () {
+                        btn.classList.toggle('visible', window.pageYOffset > 400);
+                    });
+                    btn.addEventListener('click', function () {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    });
+                }
+            } catch (e) { }
+        })();
+    </script>
+
+    <!-- Global footer (loaded into #omari-footer by /Codes/script.js) -->
+    <div id="omari-footer"></div>
+</body>
+</html>

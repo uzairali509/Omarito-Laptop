@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | OMARI.TO</title>
+    <meta name="description"
+        content="About OMARI.TO — your digital window into the world of social media. Creator profiles, TikTok and YouTube videos, followers statistics, and digital insights in one platform.">
+    <link rel="canonical" href="https://omaritoo.netlify.app/about">
+    <meta property="og:title" content="About Us | OMARI.TO">
+    <meta property="og:description"
+        content="OMARI.TO brings social media presence, creator content, and digital insights together in one convenient platform.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://omaritoo.netlify.app/about">
+    <meta property="og:image" content="https://omaritoo.netlify.app/Public/Images/Logo.png">
+
+    <link rel="stylesheet" href="/Codes/style.css">
+    <link rel="icon" href="/Public/Images/Logo.png">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="top-navbar">
+        <div class="logo">
+            <a href="/">
+                <img src="/Public/Images/Logo.png" width="50">
+                <span class="brand-name">omari<span class="dot">.</span>to</span>
+            </a>
+        </div>
+
+        <ul class="nav-links">
+            <a href="/Codes/Login.html" id="loginLink" style="display: flex;">
+                <li>Login</li>
+            </a>
+
+            <a href="/Codes/About.html">
+                <li>About</li>
+            </a>
+            <a href="/about">
+                <li>About Us</li>
+            </a>
+            <a href="/privacy">
+                <li>Privacy Policy</li>
+            </a>
+            <li>Favorite</li>
+            <div class="nav-notification-toggle" id="navNotificationBox" style="position: relative; display: none;">
+                <button class="notification-btn" id="notificationBtn" aria-label="Notifications"
+                    onclick="toggleNotificationPanel()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span class="notification-badge" id="notificationBadge" style="display: none;">0</span>
+                </button>
+                <div class="notification-panel" id="notificationPanel" style="display: none;">
+                    <div class="notification-header">
+                        <h3>NOTIFICATIONS</h3>
+                        <a href="/Codes/updates.html" class="see-all-link">SEE ALL UPDATES</a>
+                    </div>
+                    <div class="notification-list" id="notificationList">
+                        <div class="notification-empty">No new updates</div>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-profile-toggle" id="navProfileBox" style="display: none;" onclick="toggleProfilePanel()">
+                <img id="navProfileImg" src="/Public/Images/default-user.png">
+                <span id="navUserName"></span>
+            </div>
+        </ul>
+    </nav>
+
+    <!-- ELECTRIC CURSOR -->
+    <div class="electric-cursor"></div>
+    <canvas id="lightningCanvas"></canvas>
+
+    <!-- SIDE BUTTONS -->
+    <div class="side-buttons">
+        <a href="https://www.tiktok.com/@omari.to/live?lang=en" target="_blank"><button class="side-btn">Tikok
+                Live</button></a>
+        <a
+            onclick="openJourney('https://www.tiktok.com/@omari.to','Join the Official Community','Now click and join the group of Omari.to news and stay connected with the world.')"><button
+                class="side-btn">Join Group</button></a>
+    </div>
+
+    <!-- BOTTOM MENU -->
+    <nav class="bottom-navbar">
+        <div class="menu-toggle" id="menuToggle">☰</div>
+        <div class="menu" id="menu">
+            <ul class="menu-links" id="mainMenu">
+                <li class="active">Omarito.World</li>
+                <li>Omarito.Wow</li>
+                <li>Omarito.Chef</li>
+                <li id="charactersBtn">Characters →</li>
+                <li id="yearBtn">Year →</li>
+                <li id="eventBtn">Special Events →</li>
+                <li id="emailBtn">Get Email →</li>
+                <li id="songsBtn"><i class="fa-solid fa-music"></i> Songs →</li>
+                <li id="locationBtn">Get Destination →</li>
+                <li id="visitBtn">Visited Places →</li>
+                <a href="/Codes/About.html">
+                    <li>More with us →</li>
+                </a>
+            </ul>
+
+            <div class="social-links">
+                <a id="tiktokBtn">TikTok</a>
+                <a href="https://youtube.com/@Omari_to" target="_blank">Youtube</a>
+                <a id="instagramBtn">Instagram</a>
+                <a id="facebookBtn">Facebook</a>
+                <a href="https://www.threads.com/@omari.too" target="_blank">Threads</a>
+                <a href="https://www.snapchat.com/@omari-to" target="_blank">Snapchat</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== ABOUT US ===== -->
+    <main class="legal-page" id="top">
+        <header class="legal-header" style="text-align:left; padding: 60px 8% 10px;">
+            <div style="max-width: 900px; margin: 0 auto;">
+                <span class="page-kicker">About OMARI.TO</span>
+                <h1 style="font-size: 46px; text-align:left; margin: 0 0 16px;">About OMARI.TO</h1>
+                <p style="color: var(--primary); font-size: 19px; font-weight: 600; margin: 0 0 16px; font-family:'Poppins',sans-serif;">
+                    "Your Digital Window Into the World of Social Media."
+                </p>
+                <p style="color: #ccc; font-size: 17px; line-height: 1.8; margin: 0;">
+                    OMARI.TO brings social media presence, creator content, and digital insights together in one
+                    convenient platform.
+                </p>
+            </div>
+        </header>
+
+        <div class="legal-layout">
+            <div class="legal-content" id="aboutContent">
+                <!-- Our Mission -->
+                <section class="about-section" id="mission">
+                    <h2><i class="fa-solid fa-bullseye"></i> Our Mission</h2>
+                    <p>OMARI.TO exists to make it easier to explore creators, discover their content, and understand
+                        their social media presence — all in one place. Instead of jumping between apps and tabs, you
+                        can view creator profiles, watch videos, and check publicly reported follower and like
+                        statistics from a single platform.</p>
+                    <p>We are built around real creators and real content, with a focus on TikTok and YouTube, and we
+                        aim to give fans a simple, fast way to stay connected to the creators they follow.</p>
+                </section>
+
+                <!-- What We Offer -->
+                <section class="about-section" id="offer">
+                    <h2><i class="fa-solid fa-gem"></i> What We Offer</h2>
+                    <p>Below are the features OMARI.TO provides. Features marked <strong>Available</strong> are live on
+                        the Website; features marked <strong>Upcoming</strong> are planned but not yet operational.</p>
+
+                    <div class="about-grid">
+                        <div class="about-card">
+                            <i class="fa-brands fa-tiktok"></i>
+                            <h3>TikTok Creator Profiles</h3>
+                            <p>Public TikTok profiles, videos, and creator information for accounts including @omari.to.</p>
+                            <span class="about-tag existing">Available</span>
+                        </div>
+                        <div class="about-card">
+                            <i class="fa-brands fa-youtube"></i>
+                            <h3>YouTube Integration</h3>
+                            <p>Public videos from the official @Omari_to YouTube channel, shown directly on OMARI.TO.</p>
+                            <span class="about-tag existing">Available</span>
+                        </div>
+                        <div class="about-card">
+                            <i class="fa-solid fa-clock"></i>
+                            <h3>Latest Videos</h3>
+                            <p>A regularly updated selection of the latest TikTok and YouTube videos from creators.</p>
+                            <span class="about-tag existing">Available</span>
+                        </div>
+                        <div class="about-card">
+                            <i class="fa-solid fa-users"></i>
+                            <h3>Followers Statistics</h3>
+                            <p>Publicly reported follower counts for creators, refreshed from live sources.</p>
+                            <span class="about-tag existing">Available</span>
+                        </div>
+                        <div class="about-card">
+                            <i class="fa-solid fa-heart"></i>
+                            <h3>Likes and Engagement Insights</h3>
+                            <p>Public like totals and engagement information on videos and creator profiles.</p>
+                            <span class="about-tag existing">Available</span>
+                        </div>
+                        <div class="about-card">
+                            <i class="fa-solid fa-chart-simple"></i>
+                            <h3>Video Performance</h3>
+                            <p>Views, likes, and performance details for individual public videos where available.</p>
+                            <span class="about-tag existing">Available</span>
+                        </div>
+                        <div class="about-card">
+                            <i class="fa-solid fa-list-ranking"></i>
+                            <h3>Creator Rankings</h3>
+                            <p>TikTok creator rankings — World, Asia, and Kazakhstan — sourced from public rankings.</p>
+                            <span class="about-tag existing">Available</span>
+                        </div>
+                        <div class="about-card">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <h3>Creator Discovery</h3>
+                            <p>Browse videos and profiles to discover new creators and their social media presence.</p>
+                            <span class="about-tag existing">Available</span>
+                        </div>
+                        <div class="about-card">
+                            <i class="fa-solid fa-layer-group"></i>
+                            <h3>Social Media Analytics</h3>
+                            <p>A dedicated analytics dashboard for deeper creator insights.</p>
+                            <span class="about-tag upcoming">Upcoming</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Our Vision -->
+                <section class="about-section" id="vision">
+                    <h2><i class="fa-solid fa-eye"></i> Our Vision</h2>
+                    <p>Our long-term vision is to bring multiple social-media platforms into one connected creator
+                        ecosystem — a single place where fans can explore creators, follow their content across TikTok,
+                        YouTube, and beyond, and understand the people behind the videos.</p>
+                    <p>OMARI.TO aims to grow as a bridge between creators and audiences, putting discovery, presence,
+                        and insight at the center of the social-media experience.</p>
+                </section>
+
+                <!-- Our Platform -->
+                <section class="about-section" id="platform">
+                    <h2><i class="fa-solid fa-layer-group"></i> Our Platform</h2>
+                    <p>OMARI.TO works by showing <strong>publicly available information</strong> where permitted, and
+                    by using <strong>authorized APIs and official platform data</strong> where integration is
+                    available.</p>
+                    <ul>
+                        <li><strong>TikTok:</strong> public videos, profiles, and statistics for creator accounts; optional
+                            TikTok login where credentials are configured.</li>
+                        <li><strong>YouTube:</strong> public channel videos; any YouTube Data API calls are made
+                            server-side, so no API key is exposed in your browser.</li>
+                        <li><strong>Public data only:</strong> OMARI.TO does not access private accounts or private
+                            content beyond what you explicitly authorize when you log in.</li>
+                    </ul>
+                    <p>OMARI.TO is an independent platform. It is <strong>not owned, operated, sponsored, or endorsed
+                        by TikTok, YouTube, Google, or any other social-media platform</strong>, and all third-party
+                    trademarks belong to their respective owners.</p>
+                </section>
+
+                <!-- Contact Us -->
+                <section class="about-section" id="contact">
+                    <h2><i class="fa-solid fa-envelope"></i> Contact Us</h2>
+                    <div class="contact-card">
+                        <i class="fa-solid fa-envelope"></i>
+                        <h3>Get In Touch</h3>
+                        <p>Have questions, feedback, or need help? Reach us at the contact email below.</p>
+                        <a href="mailto:omarito@qstar.kz" class="contact-btn">
+                            <i class="fa-solid fa-paper-plane"></i> omarito@qstar.kz
+                        </a>
+                        <p style="margin-top: 16px; font-size: 13px; color: #888;">
+                            Legal matters: see our <a href="/privacy" style="color:var(--primary);">Privacy Policy</a>
+                            and <a href="/terms" style="color:var(--primary);">Terms &amp; Conditions</a>.
+                        </p>
+                    </div>
+                    <div class="legal-note" style="margin-top: 18px;">
+                        <strong>Note:</strong> omarito@qstar.kz is the contact email configured for OMARI.TO. If you
+                        are the site owner and wish to change this address, update the contact configuration in the
+                        site code.
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <script src="/Codes/script.js"></script>
+    <script>
+        // Back to top for About page
+        (function () {
+            try {
+                var btn = document.getElementById('backToTop');
+                if (btn) {
+                    window.addEventListener('scroll', function () {
+                        btn.classList.toggle('visible', window.pageYOffset > 400);
+                    });
+                    btn.addEventListener('click', function () {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    });
+                }
+            } catch (e) { }
+        })();
+    </script>
+
+    <!-- Global footer (loaded into #omari-footer by /Codes/script.js) -->
+    <div id="omari-footer"></div>
+</body>
+</html>

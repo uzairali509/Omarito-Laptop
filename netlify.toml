@@ -1,0 +1,30 @@
+# Netlify configuration for OMARI.TO
+# Ensures client-facing routes (/privacy, /terms, /about) resolve to
+# their static HTML files on Netlify, including after a page refresh.
+
+[[redirects]]
+  from = /privacy
+  to = /Codes/Privacy.html
+  status = 200
+
+[[redirects]]
+  from = /terms
+  to = /Codes/Terms.html
+  status = 200
+
+[[redirects]]
+  from = /about
+  to = /Codes/About-Us.html
+  status = 200
+
+# Root homepage
+[[redirects]]
+  from = /
+  to = /index.html
+  status = 200
+
+[[headers]]
+  for = "/Codes/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"

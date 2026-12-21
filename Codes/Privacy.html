@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy | OMARI.TO</title>
+    <meta name="description"
+        content="OMARI.TO Privacy Policy — how we handle your information, TikTok & YouTube data, cookies, third-party services, and your privacy choices.">
+    <link rel="canonical" href="https://omaritoo.netlify.app/privacy">
+    <meta property="og:title" content="Privacy Policy | OMARI.TO">
+    <meta property="og:description"
+        content="How OMARI.TO collects, uses, and protects your information, including TikTok and YouTube data handling.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://omaritoo.netlify.app/privacy">
+    <meta property="og:image" content="https://omaritoo.netlify.app/Public/Images/Logo.png">
+
+    <link rel="stylesheet" href="/Codes/style.css">
+    <link rel="icon" href="/Public/Images/Logo.png">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="top-navbar">
+        <div class="logo">
+            <a href="/">
+                <img src="/Public/Images/Logo.png" width="50">
+                <span class="brand-name">omari<span class="dot">.</span>to</span>
+            </a>
+        </div>
+
+        <ul class="nav-links">
+            <a href="/Codes/Login.html" id="loginLink" style="display: flex;">
+                <li>Login</li>
+            </a>
+
+            <a href="/Codes/About.html">
+                <li>About</li>
+            </a>
+            <a href="/about">
+                <li>About Us</li>
+            </a>
+            <a href="/privacy">
+                <li>Privacy Policy</li>
+            </a>
+            <li>Favorite</li>
+            <div class="nav-notification-toggle" id="navNotificationBox" style="position: relative; display: none;">
+                <button class="notification-btn" id="notificationBtn" aria-label="Notifications"
+                    onclick="toggleNotificationPanel()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span class="notification-badge" id="notificationBadge" style="display: none;">0</span>
+                </button>
+                <div class="notification-panel" id="notificationPanel" style="display: none;">
+                    <div class="notification-header">
+                        <h3>NOTIFICATIONS</h3>
+                        <a href="/Codes/updates.html" class="see-all-link">SEE ALL UPDATES</a>
+                    </div>
+                    <div class="notification-list" id="notificationList">
+                        <div class="notification-empty">No new updates</div>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-profile-toggle" id="navProfileBox" style="display: none;" onclick="toggleProfilePanel()">
+                <img id="navProfileImg" src="/Public/Images/default-user.png">
+                <span id="navUserName"></span>
+            </div>
+        </ul>
+    </nav>
+
+    <!-- ELECTRIC CURSOR -->
+    <div class="electric-cursor"></div>
+    <canvas id="lightningCanvas"></canvas>
+
+    <!-- SIDE BUTTONS -->
+    <div class="side-buttons">
+        <a href="https://www.tiktok.com/@omari.to/live?lang=en" target="_blank"><button class="side-btn">Tikok
+                Live</button></a>
+        <a
+            onclick="openJourney('https://www.tiktok.com/@omari.to','Join the Official Community','Now click and join the group of Omari.to news and stay connected with the world.')"><button
+                class="side-btn">Join Group</button></a>
+    </div>
+
+    <!-- BOTTOM MENU -->
+    <nav class="bottom-navbar">
+        <div class="menu-toggle" id="menuToggle">☰</div>
+        <div class="menu" id="menu">
+            <ul class="menu-links" id="mainMenu">
+                <li class="active">Omarito.World</li>
+                <li>Omarito.Wow</li>
+                <li>Omarito.Chef</li>
+                <li id="charactersBtn">Characters →</li>
+                <li id="yearBtn">Year →</li>
+                <li id="eventBtn">Special Events →</li>
+                <li id="emailBtn">Get Email →</li>
+                <li id="songsBtn"><i class="fa-solid fa-music"></i> Songs →</li>
+                <li id="locationBtn">Get Destination →</li>
+                <li id="visitBtn">Visited Places →</li>
+                <a href="/Codes/About.html">
+                    <li>More with us →</li>
+                </a>
+            </ul>
+
+            <div class="social-links">
+                <a id="tiktokBtn">TikTok</a>
+                <a href="https://youtube.com/@Omari_to" target="_blank">Youtube</a>
+                <a id="instagramBtn">Instagram</a>
+                <a id="facebookBtn">Facebook</a>
+                <a href="https://www.threads.com/@omari.too" target="_blank">Threads</a>
+                <a href="https://www.snapchat.com/@omari-to" target="_blank">Snapchat</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== PRIVACY POLICY ===== -->
+    <main class="legal-page" id="top">
+        <header class="legal-header">
+            <span class="page-kicker">Privacy Policy</span>
+            <h1>Privacy Policy</h1>
+            <p>This Privacy Policy explains how OMARI.TO ("we", "us", "our") collects, uses, stores, and protects
+                information when you visit or use omaritoo.netlify.app and related services ("the Website", "OMARI.TO").
+            </p>
+        </header>
+
+        <div class="legal-meta">
+            <strong>Last Updated:</strong> December 21, 2026 &nbsp;|&nbsp;
+            <strong>Contact:</strong>
+            <a href="mailto:omarito@qstar.kz">omarito@qstar.kz</a>
+        </div>
+
+        <div class="legal-layout">
+            <!-- Table of Contents -->
+            <nav class="legal-toc" aria-label="On this page">
+                <h3><i class="fa-solid fa-list"></i> Contents</h3>
+                <ul>
+                    <li><a href="#section-1">1. Introduction</a></li>
+                    <li><a href="#section-2">2. About OMARI.TO</a></li>
+                    <li><a href="#section-3">3. Information We Collect</a></li>
+                    <li><a href="#section-4">4. Personal Information</a></li>
+                    <li><a href="#section-5">5. Account and Authentication Information</a></li>
+                    <li><a href="#section-6">6. Social Media Information</a></li>
+                    <li><a href="#section-7">7. TikTok API Integration</a></li>
+                    <li><a href="#section-8">8. YouTube API Integration</a></li>
+                    <li><a href="#section-9">9. Public Profile and Video Information</a></li>
+                    <li><a href="#section-10">10. How We Use Information</a></li>
+                    <li><a href="#section-11">11. Cookies and Similar Technologies</a></li>
+                    <li><a href="#section-12">12. Third-Party Services</a></li>
+                    <li><a href="#section-13">13. API Providers and Data Processing</a></li>
+                    <li><a href="#section-14">14. Data Storage and Security</a></li>
+                    <li><a href="#section-15">15. Data Retention</a></li>
+                    <li><a href="#section-16">16. Data Sharing and Disclosure</a></li>
+                    <li><a href="#section-17">17. User Rights and Privacy Choices</a></li>
+                    <li><a href="#section-18">18. Account and Data Deletion</a></li>
+                    <li><a href="#section-19">19. External Links</a></li>
+                    <li><a href="#section-20">20. Children's Privacy</a></li>
+                    <li><a href="#section-21">21. International Data Transfers</a></li>
+                    <li><a href="#section-22">22. Changes to This Privacy Policy</a></li>
+                    <li><a href="#section-23">23. Contact Information</a></li>
+                </ul>
+            </nav>
+
+            <!-- Content -->
+            <div class="legal-content" id="privacyContent">
+                <section id="section-1">
+                    <h2><i class="fa-solid fa-circle-info"></i> 1. Introduction</h2>
+                    <p>Welcome to OMARI.TO. This Privacy Policy describes our data practices and explains what
+                        information we collect, how we use it, and what choices you have. It applies to the Website and
+                        all services provided under the OMARI.TO brand.</p>
+                    <p>OMARI.TO is a fan hub and creator-discovery platform centered on TikTok creator <strong>@omari.to</strong>
+                        (Omar Aliyev, Almaty, Kazakhstan) and related creator content. It displays public videos, profile
+                        information, and publicly available follower/like statistics.</p>
+                    <div class="legal-note">
+                        <strong>Important:</strong> OMARI.TO does not operate advertising networks, does not sell your
+                        personal information, and does not embed third-party analytics or tracking scripts on its pages.
+                        Any statement in this policy reflects only functionality actually present on the Website.
+                    </div>
+                </section>
+
+                <section id="section-2">
+                    <h2><i class="fa-solid fa-building"></i> 2. About OMARI.TO</h2>
+                    <p>OMARI.TO is an independent platform that brings together social media presence, creator content,
+                        and digital insights. It lets visitors explore creator profiles, watch videos, and view publicly
+                        reported follower and like statistics.</p>
+                    <p>OMARI.TO is <strong>not owned, operated, sponsored, or endorsed by TikTok, YouTube, Google, or
+                            any other social-media platform</strong>, and no official partnership with those platforms
+                        exists.</p>
+                </section>
+
+                <section id="section-3">
+                    <h2><i class="fa-solid fa-database"></i> 3. Information We Collect</h2>
+                    <p>We collect information in two categories: (a) information you <strong>choose to provide</strong>
+                        (for example, when you create an account or send a message), and (b) information collected
+                        <strong>automatically</strong> through the operation of the Website (for example, session
+                        cookies).</p>
+                    <p>We collect only what is needed for the Website to function. We do not collect sensitive personal
+                        data (such as racial or ethnic origin, political opinions, religious beliefs, or health data)
+                        unless you voluntarily include it in a message you send us.</p>
+                </section>
+
+                <section id="section-4">
+                    <h2><i class="fa-solid fa-user"></i> 4. Personal Information</h2>
+                    <p>"Personal Information" means information that identifies you or could reasonably be used to
+                        identify you. Depending on how you use OMARI.TO, this may include:</p>
+                    <ul>
+                        <li>Name (first and last name)</li>
+                        <li>Username</li>
+                        <li>Email address</li>
+                        <li>Age</li>
+                        <li>Profile image (uploaded or provided through social login)</li>
+                        <li>Messages you send through the Website (including any country/city you select)</li>
+                    </ul>
+                    <p>You are not required to provide Personal Information to browse the Website or watch public
+                        videos. Personal Information is only collected when you register, log in, update your profile, or
+                        submit a message while logged in.</p>
+                </section>
+
+                <section id="section-5">
+                    <h2><i class="fa-solid fa-key"></i> 5. Account and Authentication Information</h2>
+                    <p>If you create an account, we collect and store the information you provide during signup: email,
+                        password, name, age, and optional profile image. Passwords are hashed before storage; we do not
+                        store your password in plain text.</p>
+                    <p>OMARI.TO supports login through third-party providers:</p>
+                    <ul>
+                        <li><strong>Google:</strong> if you sign in with Google, we receive your Google ID, email, name,
+                            and profile picture from Google.</li>
+                        <li><strong>TikTok:</strong> if you sign in with TikTok, we receive your TikTok ID, username,
+                            display name, and avatar URL from TikTok.</li>
+                    </ul>
+                    <p>Social login is optional. When you use it, the provider may share information with OMARI.TO
+                        subject to that provider's own privacy policy and the permissions you grant during
+                        authorization.</p>
+                </section>
+
+                <section id="section-6">
+                    <h2><i class="fa-solid fa-share-nodes"></i> 6. Social Media Information</h2>
+                    <p>OMARI.TO works with public social-media content. We distinguish between:</p>
+                    <ul>
+                        <li><strong>Public information:</strong> profile names, handles, profile pictures, videos, and
+                            follower/like statistics that are already public on TikTok and YouTube. This information is
+                            public on those platforms and may be seen by anyone.</li>
+                        <li><strong>Authorized information:</strong> information you choose to share with OMARI.TO when
+                            you log in or link a social account. We only access what you authorize us to access.</li>
+                    </ul>
+                    <p>We do not scrape or collect private data from your personal social-media accounts beyond what you
+                        explicitly authorize or what is already public.</p>
+                </section>
+
+                <section id="section-7">
+                    <h2><i class="fa-brands fa-tiktok"></i> 7. TikTok API Integration</h2>
+                    <p>OMARI.TO uses TikTok in the following ways:</p>
+                    <ul>
+                        <li><strong>Public TikTok data:</strong> public videos, profile details, and publicly reported
+                            follower/like statistics for creator accounts (including @omari.to) are displayed. This data
+                            is public on TikTok.</li>
+                        <li><strong>TikTok Login (optional):</strong> where credentials are configured, visitors may log
+                            in using a TikTok account. TikTok's developer and data policies govern the information shared
+                            during authorization.</li>
+                    </ul>
+                    <p>All TikTok profile and video data shown on OMARI.TO is subject to TikTok's Terms of Service,
+                        Developer Policy, and the permissions granted by the respective account holders. OMARI.TO does
+                        not control TikTok's platform or its policies.</p>
+                </section>
+
+                <section id="section-8">
+                    <h2><i class="fa-brands fa-youtube"></i> 8. YouTube API Integration</h2>
+                    <p>OMARI.TO displays public YouTube content from the official <strong>@Omari_to</strong> channel.</p>
+                    <ul>
+                        <li>YouTube video titles, thumbnails, and publicly available video details are shown.</li>
+                        <li>Where the YouTube Data API is used, any API key is kept on the server only and is never
+                            exposed in the browser or in this Website's frontend code.</li>
+                    </ul>
+                    <p>YouTube content and data remain subject to Google's YouTube Terms of Service and API
+                        Services Terms of Service. OMARI.TO is not affiliated with Google or YouTube.</p>
+                </section>
+
+                <section id="section-9">
+                    <h2><i class="fa-solid fa-eye"></i> 9. Public Profile and Video Information</h2>
+                    <p>Much of the content on OMARI.TO is public by nature: creator names, handles, profile pictures,
+                        videos, and publicly reported statistics (such as follower counts and total likes). This is the
+                        same information available on the original platforms.</p>
+                    <p>Statistics displayed on OMARI.TO come from public sources and may differ from the figures shown
+                        on TikTok or YouTube at any given moment. They may change, be delayed, or become unavailable if
+                        the underlying source is inaccessible. We do not guarantee that displayed statistics match
+                        platform-reported figures exactly.</p>
+                </section>
+
+                <section id="section-10">
+                    <h2><i class="fa-solid fa-handshake"></i> 10. How We Use Information</h2>
+                    <p>We use information we collect only to operate, maintain, and improve the Website, including:</p>
+                    <ul>
+                        <li>Creating and managing your account</li>
+                        <li>Authenticating you when you log in (including social login)</li>
+                        <li>Sending account-related messages (for example, password-reset links)</li>
+                        <li>Displaying public creator profiles, videos, and statistics</li>
+                        <li>Storing and displaying messages you submit while logged in</li>
+                        <li>Maintaining session security</li>
+                    </ul>
+                    <p>We do not use your information for advertising, we do not sell it, and we do not share it with
+                        third parties for marketing purposes.</p>
+                </section>
+
+                <section id="section-11">
+                    <h2><i class="fa-solid fa-cookie-bite"></i> 11. Cookies and Similar Technologies</h2>
+                    <p>OMARI.TO uses a session/identification cookie (named <code>token</code>) to keep you logged in
+                        across pages. This cookie is set as <code>HttpOnly</code> and is used only to authenticate your
+                        session.</p>
+                    <p>Your browser may also store:</p>
+                    <ul>
+                        <li>Preferences such as the last time a notification was seen (<code>localStorage</code>).</li>
+                        <li>A birthday-celebration snooze timer (<code>localStorage</code> / <code>sessionStorage</code>).</li>
+                    </ul>
+                    <p>OMARI.TO does not use third-party analytics cookies, advertising cookies, or cross-site tracking
+                        pixels. You can disable or delete cookies in your browser settings; doing so may log you out or
+                        prevent some features from working.</p>
+                </section>
+
+                <section id="section-12">
+                    <h2><i class="fa-solid fa-network-wired"></i> 12. Third-Party Services</h2>
+                    <p>OMARI.TO integrates with or loads resources from the following third parties:</p>
+                    <table class="legal-table">
+                        <thead>
+                            <tr><th>Service</th><th>Purpose</th><th>Data Involved</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>TikTok</td>
+                                <td>Public videos, profiles, statistics; optional login</td>
+                                <td>Public profile/video data; optional authorized TikTok profile data</td>
+                            </tr>
+                            <tr>
+                                <td>YouTube / Google</td>
+                                <td>Public channel videos; optional login; backend API proxy</td>
+                                <td>Public video data; optional authorized Google profile data</td>
+                            </tr>
+                            <tr>
+                                <td>Wikipedia</td>
+                                <td>Creator ranking information</td>
+                                <td>Public ranking data only</td>
+                            </tr>
+                            <tr>
+                                <td>countriesnow.space</td>
+                                <td>Country/city dropdown for the logged-in message form</td>
+                                <td>Country/city you select (only if you submit the form)</td>
+                            </tr>
+                            <tr>
+                                <td>Leaflet / CARTO</td>
+                                <td>Interactive visitor map on the About page</td>
+                                <td>No personal data; map tiles only</td>
+                            </tr>
+                            <tr>
+                                <td>FontAwesome, Google Fonts, Toastify</td>
+                                <td>Icons, fonts, and notifications</td>
+                                <td>Standard resource requests (IP and browser data typical of loading a public CDN)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="legal-note">
+                        <strong>Third-party platforms:</strong> Data you share with TikTok, Google/YouTube, or any other
+                        platform is governed by that platform's own privacy policy and by the permissions you grant.
+                        OMARI.TO is not responsible for the privacy practices of third-party platforms.
+                    </p>
+                </section>
+
+                <section id="section-13">
+                    <h2><i class="fa-solid fa-server"></i> 13. API Providers and Data Processing</h2>
+                    <p>Where OMARI.TO calls external APIs (TikTok, YouTube, Wikipedia, countriesnow.space), calls are
+                        made from our server where possible so that API keys and credentials are never exposed in your
+                        browser. Public data returned by these services is displayed as-is; we do not alter or verify the
+                        accuracy of third-party-reported figures.</p>
+                    <p>OMARI.TO does not operate its own advertising network, analytics service, or user-tracking
+                        platform beyond the session cookie and local preferences described above.</p>
+                </section>
+
+                <section id="section-14">
+                    <h2><i class="fa-solid fa-shield-halved"></i> 14. Data Storage and Security</h2>
+                    <p>Account data and messages are stored in a database managed by OMARI.TO. Access is restricted to
+                        authorized systems. Passwords are hashed before storage.</p>
+                    <p>We implement reasonable technical and organizational measures to protect information against
+                        unauthorized access, alteration, or disclosure. However, no method of transmission over the
+                        Internet or electronic storage is 100% secure, and we cannot guarantee absolute security.</p>
+                    <div class="legal-note">
+                        <strong>No certifications claimed:</strong> OMARI.TO makes no claims of ISO, SOC, PCI, or other
+                        security certification, and does not claim compliance with any specific regulated standard.
+                    </div>
+                </section>
+
+                <section id="section-15">
+                    <h2><i class="fa-solid fa-clock"></i> 15. Data Retention</h2>
+                    <p>We retain Personal Information only as long as needed for the purposes described in this policy:</p>
+                    <ul>
+                        <li>Account data is retained while your account is active.</li>
+                        <li>Messages are retained as part of the Website's messaging feature.</li>
+                        <li>Session cookies last for the duration of your login session.</li>
+                    </ul>
+                    <p>You may request deletion of your account and associated data at any time (see Section 18).</p>
+                </section>
+
+                <section id="section-16">
+                    <h2><i class="fa-solid fa-share-from-square"></i> 16. Data Sharing and Disclosure</h2>
+                    <p>OMARI.TO does not sell your Personal Information. We do not share Personal Information with third
+                        parties except:</p>
+                    <ul>
+                        <li>With your consent (for example, when you authorize social login).</li>
+                        <li>To service providers strictly necessary to operate the Website (hosting, databases, CDNs),
+                            and only to the extent needed to provide the service.</li>
+                        <li>If required by law, a valid legal process, or to protect safety and rights.</li>
+                    </ul>
+                    <p>Aggregate, non-identifiable statistics (such as public follower counts) are public information and
+                        are not tied to your identity.</p>
+                </section>
+
+                <section id="section-17">
+                    <h2><i class="fa-solid fa-user-shield"></i> 17. User Rights and Privacy Choices</h2>
+                    <p>Depending on your location, you may have the right to:</p>
+                    <ul>
+                        <li>Request access to the Personal Information we hold about you</li>
+                        <li>Request correction of inaccurate information</li>
+                        <li>Request deletion of your account and data</li>
+                        <li>Withdraw consent for social login or messaging</li>
+                        <li>Disable cookies in your browser</li>
+                    </ul>
+                    <p>To exercise these rights, contact us using the details in Section 23. We may ask you to verify
+                        your identity before acting on a request.</p>
+                </section>
+
+                <section id="section-18">
+                    <h2><i class="fa-solid fa-trash-can"></i> 18. Account and Data Deletion</h2>
+                    <p>You can delete your account at any time from the profile panel on the Website (Log Out panel,
+                        "Delete Account"). Deleting your account removes your account profile and associated data from
+                        our systems to the extent technically possible.</p>
+                    <p>Public content (videos, statistics) shown on OMARI.TO originates from TikTok and YouTube and is
+                        controlled by those platforms; deleting your OMARI.TO account does not delete content from
+                        TikTok or YouTube. To remove content from those platforms, contact them directly.</p>
+                </section>
+
+                <section id="section-19">
+                    <h2><i class="fa-solid fa-external-link-alt"></i> 19. External Links</h2>
+                    <p>The Website may link to TikTok, YouTube, Instagram, Facebook, Threads, Snapchat, and other
+                        external sites. We are not responsible for the content or privacy practices of those sites. We
+                        encourage you to read their privacy policies before providing them any information.</p>
+                </section>
+
+                <section id="section-20">
+                    <h2><i class="fa-solid fa-baby"></i> 20. Children's Privacy</h2>
+                    <p>OMARI.TO is not directed at children under 13. We do not knowingly collect Personal Information
+                        from children under 13. If you believe a child under 13 has provided us with Personal
+                        Information, contact us at <a href="mailto:omarito@qstar.kz">omarito@qstar.kz</a> and we will
+                        take steps to delete it.</p>
+                </section>
+
+                <section id="section-21">
+                    <h2><i class="fa-solid fa-globe"></i> 21. International Data Transfers</h2>
+                    <p>OMARI.TO may store and process information on servers located in various countries. By using the
+                        Website, you consent to the collection, transfer, storage, and processing of your information as
+                        described in this policy.</p>
+                </section>
+
+                <section id="section-22">
+                    <h2><i class="fa-solid fa-history"></i> 22. Changes to This Privacy Policy</h2>
+                    <p>We may update this Privacy Policy from time to time. When we make changes, we will update the
+                        "Last Updated" date at the top of this page. Your continued use of the Website after changes
+                        are posted means you accept the updated policy.</p>
+                </section>
+
+                <section id="section-23">
+                    <h2><i class="fa-solid fa-envelope"></i> 23. Contact Information</h2>
+                    <p>If you have questions about this Privacy Policy or about your information, contact us at:</p>
+                    <ul>
+                        <li><strong>Email:</strong> <a href="mailto:omarito@qstar.kz">omarito@qstar.kz</a></li>
+                        <li><strong>Website:</strong> <a href="/">omaritoo.netlify.app</a></li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <script src="/Codes/script.js"></script>
+    <script>
+        // Table of Contents highlighting + smooth scroll
+        (function () {
+            try {
+                var tocLinks = document.querySelectorAll('.legal-toc ul li a');
+                var sections = [];
+                tocLinks.forEach(function (link) {
+                    var id = link.getAttribute('href').slice(1);
+                    var el = document.getElementById(id);
+                    if (el) sections.push({ el: el, link: link, id: id });
+                });
+
+                function onScroll() {
+                    var y = window.pageYOffset + 140;
+                    var current = sections[0];
+                    sections.forEach(function (item) {
+                        if (item.el.offsetTop <= y) current = item;
+                    });
+                    tocLinks.forEach(function (l) { l.classList.remove('active'); });
+                    if (current && current.link) current.link.classList.add('active');
+                }
+
+                tocLinks.forEach(function (link) {
+                    link.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        var el = document.getElementById(link.getAttribute('href').slice(1));
+                        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    });
+                });
+
+                window.addEventListener('scroll', onScroll);
+                onScroll();
+
+                // Back to top
+                var btn = document.getElementById('backToTop');
+                if (btn) {
+                    window.addEventListener('scroll', function () {
+                        btn.classList.toggle('visible', window.pageYOffset > 400);
+                    });
+                    btn.addEventListener('click', function () {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    });
+                }
+            } catch (e) { }
+        })();
+    </script>
+
+    <!-- Global footer (loaded into #omari-footer by /Codes/script.js) -->
+    <div id="omari-footer"></div>
+</body>
+</html>

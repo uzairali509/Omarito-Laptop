@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Omari.to</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="/Codes/style.css">
+    <link rel="icon" href="/Public/Images/Logo.png">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            background: #0f0f0f;
+            color: white;
+            font-family: Poppins;
+        }
+
+        h1 {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            padding: 20px 8%;
+        }
+
+        /* Tablet: 2 columns */
+        @media (max-width: 1024px) {
+            .video-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Mobile: 1 column */
+        @media (max-width: 600px) {
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            position: relative;
+            background: linear-gradient(145deg, #1a1a1a, #141414);
+            border: 1px solid rgba(255, 159, 28, 0.08);
+            border-radius: 18px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px) scale(1.02);
+            border-color: rgba(255, 159, 28, 0.3);
+            box-shadow: 0 14px 35px rgba(255, 159, 28, 0.25);
+        }
+
+        .card-thumb {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-thumb img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+            transition: transform .45s ease;
+        }
+
+        .card:hover .card-thumb img {
+            transform: scale(1.07);
+        }
+
+        .card-body {
+            padding: 12px 14px 14px;
+        }
+
+        .card-title {
+            font-size: 14px;
+            line-height: 1.4;
+            color: #f2f2f2;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-creator {
+            margin-top: 5px;
+            font-size: 12px;
+            color: #d4bf86;
+        }
+
+        .card-stats {
+            margin-top: 6px;
+            display: flex;
+            gap: 12px;
+            font-size: 12px;
+            color: #9a9a9a;
+        }
+
+        .duration-badge {
+            position: absolute;
+            right: 8px;
+            bottom: 8px;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.75);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: .3px;
+        }
+
+        .type-badge {
+            position: absolute;
+            left: 8px;
+            top: 8px;
+            padding: 2px 9px;
+            border-radius: 6px;
+            background: rgba(255, 159, 28, 0.9);
+            color: #111;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .5px;
+            text-transform: uppercase;
+        }
+
+        /* Hover stats overlay (real stored values, never fake) */
+        .card-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(10, 10, 10, 0.82);
+            backdrop-filter: blur(4px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 9px;
+            padding: 18px;
+            opacity: 0;
+            transition: opacity .3s ease;
+            pointer-events: none;
+        }
+
+        .card:hover .card-overlay {
+            opacity: 1;
+        }
+
+        .card-overlay .ov-title {
+            font-size: 13px;
+            color: #FF9F1C;
+            font-weight: 600;
+            letter-spacing: .4px;
+            margin-bottom: 4px;
+        }
+
+        .card-overlay .ov-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #ddd;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            padding-bottom: 5px;
+        }
+
+        .card-overlay .ov-row span:last-child {
+            color: #d4bf86;
+            font-weight: 500;
+        }
+
+        .card-overlay .ov-play {
+            margin-top: 10px;
+            text-align: center;
+            font-size: 13px;
+            color: #FF9F1C;
+            font-weight: 600;
+        }
+
+        /* Touch devices have no hover: overlay stays hidden, tap opens the player */
+        @media (hover: none) {
+            .card:hover .card-overlay {
+                opacity: 0;
+            }
+
+            .card:hover {
+                transform: none;
+            }
+        }
+
+        .card img {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+        }
+
+        .video-section {
+            padding: 40px 8%;
+        }
+
+        .row-title {
+            font-family: "Playfair Display", serif;
+            font-size: 34px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .loader {
+            text-align: center;
+            padding: 30px;
+            font-size: 18px;
+            color: #FF9F1C;
+        }
+
+        iframe {
+            width: 100%;
+            height: 480px;
+            border: none;
+            border-radius: 12px;
+        }
+
+        .videos-page {
+            margin-top: 120px;
+            padding-bottom: 100px;
+        }
+
+        /* TAB BUTTONS */
+        .tabs {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .tabs button {
+            padding: 10px 25px;
+            margin: 0 10px;
+            background: #1a1a1a;
+            border: none;
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .tabs button.active {
+            background: #FF9F1C;
+            color: black;
+            font-weight: bold;
+        }
+
+        /* TIKTOK SHORTS GRID */
+        .shorts-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 20px 5%;
+        }
+
+        /* Tablet: 2 columns */
+        @media (max-width: 1024px) {
+            .shorts-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Mobile: 1 column */
+        @media (max-width: 600px) {
+            .shorts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .shorts-card iframe {
+            height: 550px;
+        }
+        /* ===== BY YEAR sections (Year menu → name click) ===== */
+        .year-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 34px 0 6px;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.4rem, 3.5vw, 2rem);
+            color: #FF9F1C;
+        }
+        .year-heading .year-count {
+            font-family: 'Poppins', sans-serif;
+            font-size: .8rem;
+            font-weight: 500;
+            color: #bbb;
+            background: rgba(255, 159, 28, .12);
+            border: 1px solid rgba(255, 159, 28, .35);
+            border-radius: 999px;
+            padding: 3px 12px;
+        }
+        .year-heading .year-line { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(255,159,28,.5), transparent); }
+
+        /* ===== SPECIAL EVENTS chips (Events menu → name click) ===== */
+        .event-chips {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 18px 0 8px;
+        }
+        .event-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 18px;
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid rgba(255, 159, 28, .35);
+            border-radius: 999px;
+            color: #eee;
+            font-family: 'Poppins', sans-serif;
+            font-size: .92rem;
+            cursor: pointer;
+            transition: all .2s ease;
+        }
+        .event-chip:hover { background: rgba(255, 159, 28, .18); transform: translateY(-2px); }
+        .event-chip.active { background: #FF9F1C; color: #000; font-weight: 600; border-color: #FF9F1C; }
+        .event-chip .chip-count {
+            font-size: .75rem;
+            background: rgba(0, 0, 0, .35);
+            border-radius: 999px;
+            padding: 2px 9px;
+        }
+        .event-chip.active .chip-count { background: rgba(0, 0, 0, .25); color: #000; }
+
+        .group-empty-note {
+            text-align: center;
+            color: #999;
+            font-family: 'Poppins', sans-serif;
+            padding: 26px 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="top-navbar">
+        <div class="logo">
+            <a href="http://localhost:3000/">
+                <img src="/Public/Images/Logo.png" width="50">
+                <span class="brand-name">omari<span class="dot">.</span>to</span>
+            </a>
+        </div>
+
+        <ul class="nav-links">
+            <a href="/Codes/Login.html" id="loginLink" style="display: flex;">
+                <li>Login</li>
+            </a>
+            <a href="/Codes/About.html">
+                <li>About</li>
+            </a>
+            <a href="/about">
+                <li>About Us</li>
+            </a>
+            <a href="/privacy">
+                <li>Privacy Policy</li>
+            </a>
+            <li>Favorite</li>
+<!-- Notification Bell - Always visible -->
+            <div class="nav-notification-toggle" id="navNotificationBox" style="position: relative; display: none;">
+                <button class="notification-btn" id="notificationBtn" aria-label="Notifications" onclick="toggleNotificationPanel()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span class="notification-badge" id="notificationBadge" style="display: none;">0</span>
+                </button>
+                <div class="notification-panel" id="notificationPanel" style="display: none;">
+                    <div class="notification-header">
+                        <h3>NOTIFICATIONS</h3>
+                        <a href="/Codes/updates.html" class="see-all-link">SEE ALL UPDATES</a>
+                    </div>
+                    <div class="notification-list" id="notificationList">
+                        <div class="notification-empty">No new updates</div>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-profile-toggle" id="navProfileBox" style="display: none;" onclick="toggleProfilePanel()">
+                <img id="navProfileImg" src="/Public/Images/default-user.png">
+                <span id="navUserName"></span>
+            </div>
+        </ul>
+    </nav>
+
+    <div class="electric-cursor"></div>
+    <canvas id="lightningCanvas"></canvas>
+
+    <div class="side-buttons">
+        <a href="https://www.tiktok.com/@omari.to/live?lang=en" target="_blank"><button class="side-btn">Tikok
+                Live</button></a>
+        <a
+            onclick="openJourney('https://www.tiktok.com/@omari.to','Join the Official Community','Now click and join the group of Omari.to news and stay connected with the world.')"><button
+                class="side-btn">Join Group</button></a>
+    </div>
+
+    <nav class="bottom-navbar">
+        <div class="menu-toggle" id="menuToggle">☰</div>
+        <div class="menu" id="menu">
+            <ul class="menu-links" id="mainMenu">
+                <li class="active">Omarito.World</li>
+                <li>Omarito.Wow</li>
+                <li>Omarito.Chef</li>
+                <li id="charactersBtn">Characters →</li>
+                <li id="yearBtn">Year →</li>
+                <li id="eventBtn">Special Events →</li>
+                <li id="emailBtn">Get Email →</li>
+                <li id="songsBtn"><i class="fa-solid fa-music"></i> Songs →</li>
+                <li id="locationBtn">Get Destination →</li>
+                <li id="visitBtn">Visited Places →</li>
+                <a href="/Codes/About.html">
+                    <li>More with us →</li>
+                </a>
+            </ul>
+            <div class="social-links">
+                <a id="tiktokBtn">TikTok</a>
+                <a href="https://youtube.com/@Omari_to" target="_blank">Youtube</a>
+                <a id="instagramBtn">Instagram</a>
+                <a id="facebookBtn">Facebook</a>
+                <a href="https://www.threads.com/@omari.too" target="_blank">Threads</a>
+                <a href="https://www.snapchat.com/@omari-to" target="_blank">Snapchat</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PROFILE PANEL -->
+    <section class="profile-panel" id="profilePanel" style="display: none;">
+        <h3 id="userEmail"></h3>
+        <div class="panel-profile-box">
+            <img id="panelProfileImg" src="/Public/Images/default-user.png">
+        </div>
+        <div class="panel-logindata">
+            <p><strong>Name:</strong> <span id="userName"></span></p>
+            <p><strong>Age:</strong> <span id="userAge"></span></p>
+            <p><strong>Date:</strong> <span id="userDate"></span></p>
+        </div>
+        <div class="panel-actions">
+            <button type="button" id="logoutBtn">LogOut</button>
+            <button type="button" id="deleteAccBtn">Delete Account</button>
+            <a href="/Codes/settings.html"><button type="button" class="settings-btn">Change Something Else</button></a>
+        </div>
+    </section>
+
+    <div id="connectionStatus" class="status-bar online">
+        🔴 Offline
+    </div>
+
+    <div id="loader">
+        <img src="/Public/Images/Logo.png" class="spinner">
+    </div>
+
+    <!-- VIDEOS PAGE CONTENT -->
+    <section class="videos-page">
+        <h1 id="pageTitle">Loading...</h1>
+
+        <div class="tabs">
+            <button id="videosBtn" class="active" onclick="showVideos(event)">Videos</button>
+            <button id="shortsBtn" onclick="showShorts(event)">Shorts</button>
+            <button id="byYearBtn" onclick="showByYear(event)">By Year</button>
+            <button id="eventsBtn" onclick="showEvents(event)">Events</button>
+        </div>
+
+        <div class="video-section" id="videosSection">
+            <div class="row-title">Latest Videos</div>
+            <div id="videoGrid" class="video-grid">
+                <!-- <iframe src="https://widget.tagembed.com/328275?website=1" allow="fullscreen"
+                    style="width:fit-content;height:fit-content;overflow:auto;border:none;"></iframe> -->
+            </div>
+
+
+        </div>
+
+        <div class="video-section" id="shortsSection" style="display: none;">
+            <div class="row-title">
+                TikTok Shorts
+                <button id="refreshShortsBtn" class="refresh-btn" onclick="triggerTikTokSync()" style="margin-left: 15px; padding: 8px 16px; background: #FF9F1C; border: none; border-radius: 20px; color: #000; font-weight: 600; cursor: pointer; font-size: 14px;">
+                    <i class="fa-solid fa-sync"></i> Refresh
+                </button>
+            </div>
+            <div id="shortsGrid" class="shorts-grid"></div>
+            <div id="scrollSentinel" style="height: 1px; margin: 20px 0;"></div>
+            <div id="shortsLoader" class="loader">Loading TikTok Videos...</div>
+            <button id="loadMoreBtn" class="load-more-btn" style="display: none; margin: 20px auto; padding: 12px 30px; background: #FF9F1C; border: none; border-radius: 25px; color: #000; font-weight: 600; cursor: pointer;" onclick="loadMoreShorts()">Load More Videos</button>
+        </div>
+
+        <!-- BY YEAR SECTION — Year menu → name click par ye section khulta hai:
+             account ki sari videos (TikTok + YouTube) year-wise sections mein -->
+        <div class="video-section" id="yearSection" style="display: none;">
+            <div class="row-title" id="yearTitle">Videos By Year</div>
+            <div id="yearGroups"></div>
+        </div>
+
+        <!-- SPECIAL EVENTS SECTION — Events menu → name click par event chips
+             (Halloween / New Year / ...) → chip click par us event ki videos -->
+        <div class="video-section" id="eventSection" style="display: none;">
+            <div class="row-title" id="eventTitle">Special Events</div>
+            <div id="eventChips" class="event-chips"></div>
+            <div id="eventGrid"></div>
+        </div>
+
+    </section>
+
+    <div id="journeyOverlay" class="journey-overlay">
+        <div class="journey-text">
+            <h2 id="overlayTitle"></h2>
+            <p id="overlayDesc"></p>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- script.js declares the single shared API_BASE and wires the menu;
+         it MUST load before the inline config block above so that block
+         can reuse API_BASE without redeclaring it. -->
+    <script src="/Codes/script.js"></script>
+
+    <!-- Global footer (loaded into #omari-footer by /Codes/script.js) -->
+    <div id="omari-footer"></div>
+
+    <script>
+        // ==================== CONFIG ====================
+        const params = new URLSearchParams(window.location.search);
+
+        // Official playlist ID → display name (for page title)
+        const PLAYLIST_ID_TO_NAME = {
+            "7433667529204828933": "OMARITO.WOW✈️",
+            "7433396735386405638": "OMARITO.WORLD👨🏻‍🎓",
+            "7433392358749653766": "OMARITO.CHEF🧑🏻‍🍳"
+        };
+
+        // Legacy name → numeric ID (so old ?playlist=Omarito.World links work)
+        const PLAYLIST_NAME_TO_ID = {
+            "Omarito.World": "7433396735386405638",
+            "Omarito.Wow":   "7433667529204828933",
+            "Omarito.Chef":  "7433392358749653766"
+        };
+
+        // Resolve playlist: prefer ?playlistId numeric, fall back to ?playlist name string
+        const selectedPlaylistId = (() => {
+            const pid = params.get("playlistId") || "";
+            if (pid && PLAYLIST_ID_TO_NAME[pid]) return pid;
+            const name = params.get("playlist") || "";
+            return PLAYLIST_NAME_TO_ID[name] || "";
+        })();
+
+        const selectedPlaylistName = selectedPlaylistId ? (PLAYLIST_ID_TO_NAME[selectedPlaylistId] || "") : "";
+
+        // Creator filter resolution (priority order):
+        // ?creator=Omar|Dylan|Sufiya  ->  ?character=omar|dylan|sufiya  ->  ?username=<tiktok handle>
+        const CREATOR_KEY_MAP = { omar: "omar", dylan: "dylan", sufiya: "sufiya" };
+        const HANDLE_KEY_MAP = { "omari.to": "omar", "dilandyalieva": "dylan", "hello.safia": "sufiya" };
+        const selectedCharacter = (() => {
+            const creator = (params.get("creator") || "").toLowerCase();
+            if (CREATOR_KEY_MAP[creator]) return CREATOR_KEY_MAP[creator];
+            const character = (params.get("character") || "").toLowerCase();
+            if (CREATOR_KEY_MAP[character]) return CREATOR_KEY_MAP[character];
+            const username = (params.get("username") || "").replace(/^@/, "").toLowerCase();
+            if (HANDLE_KEY_MAP[username]) return HANDLE_KEY_MAP[username];
+            return "omar"; // default
+        })();
+        const hasCreatorFilter = !!(params.get("creator") || params.get("character") || params.get("username") || selectedPlaylistId);
+
+        // NOTE: API_BASE is declared ONCE in /Codes/script.js (loaded above
+        // this inline block) and shared by every page. Do NOT redeclare it
+        // here — a second top-level `const API_BASE` throws
+        // "Identifier 'API_BASE' has already been declared" and stops ALL
+        // JavaScript on the page (grid never initializes).
+
+        // SECURITY FIX: YouTube API key yahan se HATA di gayi hai. Pehle ye
+        // frontend mein hardcoded thi (publicly visible). Ab YouTube details
+        // backend proxy /youtube-video-details se aati hain jo .env ke
+        // YOUTUBE_API_KEY (server-side) ko use karta hai. Frontend key kabhi
+        // nahi dekhta.
+
+        function formatDuration(secs) {
+            secs = Math.round(Number(secs) || 0);
+            if (!secs) return "";
+            const h = Math.floor(secs / 3600);
+            const m = Math.floor((secs % 3600) / 60);
+            const s = secs % 60;
+            return h ? `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`
+                : `${m}:${String(s).padStart(2, "0")}`;
+        }
+
+        // Creators Map
+        const creators = {
+            omar: {
+                name: "Omar (@omari.to)",
+                tiktokUsername: "omari.to"
+            },
+            dylan: {
+                name: "Dylan (@dilandyalieva)",
+                tiktokUsername: "dilandyalieva"
+            },
+            sufiya: {
+                name: "Sufiya (@hello.safia)",
+                tiktokUsername: "hello.safia"
+            }
+        };
+
+        const currentCreator = creators[selectedCharacter];
+        
+        // Page title: show playlist name if viewing a playlist, otherwise creator name
+        if (selectedPlaylistName) {
+            document.getElementById("pageTitle").innerText = selectedPlaylistName;
+        } else {
+            document.getElementById("pageTitle").innerText = currentCreator.name + " - Videos";
+        }
+
+
+
+        // ==================== VIDEOS TAB (Manual YouTube Links) ====================
+        function showVideos(event) {
+            // Tabs UI Update
+            document.querySelectorAll(".tabs button").forEach(btn => btn.classList.remove("active"));
+            event.target.classList.add("active");
+
+            // Show Videos, Hide Shorts + Year/Event sections
+            document.getElementById("videosSection").style.display = "block";
+            document.getElementById("shortsSection").style.display = "none";
+            document.getElementById("yearSection").style.display = "none";
+            document.getElementById("eventSection").style.display = "none";
+
+            const grid = document.getElementById("videoGrid");
+
+            // If already loaded, don't fetch again
+            if (grid.children.length > 0) return;
+
+
+            // Manual links hata diye gaye — ab sirf live YouTube channel videos dikhayi dengi
+            const videoIds = [];
+
+            // ISO-8601 duration (PT1H2M3S) -> total seconds
+            function parseISO8601Duration(iso) {
+                if (!iso) return null;
+                const m = iso.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
+                if (!m) return null;
+                return (parseInt(m[1] || 0) * 3600) + (parseInt(m[2] || 0) * 60) + parseInt(m[3] || 0);
+            }
+
+            // Fetch details from YouTube Data API for thumbnails, titles AND
+            // real statistics (views/likes) used by the hover stats overlay
+            function renderYouTubeCards(items) {
+                items.forEach(item => {
+                    // YouTube Shorts exclude karo (60 seconds ya usse chhoti videos Shorts hoti hain)
+                    const totalSeconds = parseISO8601Duration(item.contentDetails && item.contentDetails.duration);
+                    if (totalSeconds !== null && totalSeconds <= 60) return;
+
+                    const videoId = item.id;
+                    const title = item.snippet.title;
+                    const channel = item.snippet.channelTitle || "Omari.to";
+                    const thumb = item.snippet.thumbnails.high ? item.snippet.thumbnails.high.url : item.snippet.thumbnails.medium.url;
+                    // Actual YouTube values — never fake numbers
+                    const views = Number(item.statistics && item.statistics.viewCount) || 0;
+                    const likes = Number(item.statistics && item.statistics.likeCount) || 0;
+                    const comments = Number(item.statistics && item.statistics.commentCount) || 0;
+
+                    const card = document.createElement("div");
+                    card.className = "card";
+                    card.innerHTML = `
+                        <div class="card-thumb">
+                            <img src="${thumb}" alt="thumbnail" loading="lazy">
+                            ${formatDuration(totalSeconds) ? `<span class="duration-badge">${formatDuration(totalSeconds)}</span>` : ""}
+                        </div>
+                        <div class="card-body">
+                            <div class="card-title">${title}</div>
+                            <div class="card-creator">${channel}</div>
+                            <div class="card-stats">
+                                <span>👁 ${formatStat(views)}</span>
+                                <span>❤ ${formatStat(likes)}</span>
+                            </div>
+                        </div>
+                        <div class="card-overlay">
+                            <div class="ov-title">STATISTICS</div>
+                            <div class="ov-row"><span>Views</span><span>${formatStat(views)}</span></div>
+                            <div class="ov-row"><span>Likes</span><span>${formatStat(likes)}</span></div>
+                            <div class="ov-row"><span>Comments</span><span>${comments ? formatStat(comments) : "—"}</span></div>
+                            <div class="ov-row"><span>Duration</span><span>${formatDuration(totalSeconds) || "—"}</span></div>
+                            <div class="ov-play">▶ Watch Now</div>
+                        </div>
+                    `;
+                    // Click -> dedicated player page (exact video by real YouTube id)
+                    card.onclick = () => {
+                        window.location.href = `/Codes/player.html?type=youtube&id=${encodeURIComponent(videoId)}`;
+                    };
+
+                    grid.appendChild(card);
+                });
+            }
+
+            // ============ CHANNEL-SCRAPE FIRST — channel ki SARI videos ========
+            // Backend /youtube-channel-videos @Omari_to ke /videos aur /shorts
+            // tabs scrape karta hai (30 regular + ~48 shorts, 30-min cache) aur
+            // YOUTUBE_API_KEY ke bina bhi chalta hai. Pehle jab .env mein key
+            // nahi hoti thi to Videos tab sirf khaali cards ("Loading...") dikhta
+            // tha — ye us bug ka asli fix hai. Scrape fail ho to neeche wala
+            // purana flow (API details → DB → manual fallback) chalta hai.
+            function renderChannelCards(videos) {
+                videos.forEach(item => {
+                    const card = document.createElement("div");
+                    card.className = "card";
+                    card.dataset.ytId = item.id;
+                    const badge = item.duration
+                        ? `<span class="duration-badge">${item.duration}</span>`
+                        : (item.isShort ? `<span class="duration-badge" style="background:#ff2c55;">Short</span>` : "");
+                    card.innerHTML = `
+                        <div class="card-thumb">
+                            <img src="${API_BASE}/youtube-thumbnail?id=${encodeURIComponent(item.id)}" alt="thumbnail" loading="lazy"
+                                onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22202%22><rect fill=%22%23222%22 width=%22100%25%22 height=%22100%25%22/><text x=%2250%25%22 y=%2250%25%22 fill=%22%23888%22 font-family=%22sans-serif%22 font-size=%2214%22 text-anchor=%22middle%22>Image not available</text></svg>';"
+                                style="width:100%;height:100%;object-fit:cover;display:block;">
+                            ${badge}
+                        </div>
+                        <div class="card-body">
+                            <div class="card-title">${item.title}</div>
+                            <div class="card-creator">Omari_to${item.viewsText ? " • " + item.viewsText + " views" : ""}${item.publishedText ? " • " + item.publishedText : ""}</div>
+                            <div class="card-stats">
+                                <span>👁 ${item.viewsText || "—"}</span>
+                                <span>❤ —</span>
+                            </div>
+                        </div>
+                        <div class="card-overlay">
+                            <div class="ov-title">STATISTICS</div>
+                            <div class="ov-row"><span>Views</span><span>${item.viewsText || "—"}</span></div>
+                            <div class="ov-row"><span>Published</span><span>${item.publishedText || "—"}</span></div>
+                            <div class="ov-row"><span>Duration</span><span>${item.duration || (item.isShort ? "—" : "—")}</span></div>
+                            <div class="ov-play">▶ Watch Now</div>
+                        </div>
+                    `;
+                    // Click -> dedicated player page (shorts IDs bhi embed par chalte hain)
+                    card.onclick = () => {
+                        window.location.href = `/Codes/player.html?type=youtube&id=${encodeURIComponent(item.id)}`;
+                    };
+                    grid.appendChild(card);
+                });
+            }
+
+            // Agar .env mein YOUTUBE_API_KEY mojood hai to scraped cards ki
+            // exact stats (views/likes/comments) background mein update karo —
+            // key na ho to ye chupchaan skip ho jata hai, scraped text hi rehta hai.
+            function enrichChannelStats(videos) {
+                const ids = videos.map(v => v.id);
+                for (let i = 0; i < ids.length; i += 50) {
+                    const batch = ids.slice(i, i + 50);
+                    fetch(`${API_BASE}/youtube-video-details?ids=${encodeURIComponent(batch.join(','))}`)
+                        .then(res => res.ok ? res.json() : Promise.reject(new Error("HTTP " + res.status)))
+                        .then(data => {
+                            (data.items || []).forEach(item => {
+                                const card = grid.querySelector(`[data-yt-id="${item.id}"]`);
+                                if (!card) return;
+                                const views = Number(item.statistics && item.statistics.viewCount) || 0;
+                                const likes = Number(item.statistics && item.statistics.likeCount) || 0;
+                                const comments = Number(item.statistics && item.statistics.commentCount) || 0;
+                                const stats = card.querySelectorAll(".card-stats span");
+                                if (stats[0]) stats[0].textContent = `👁 ${formatStat(views)}`;
+                                if (stats[1]) stats[1].textContent = `❤ ${formatStat(likes)}`;
+                                const rows = card.querySelectorAll(".ov-row span:last-child");
+                                if (rows[0]) rows[0].textContent = formatStat(views);
+                                if (rows[1]) rows[1].textContent = formatStat(likes);
+                                if (rows[2]) rows[2].textContent = comments ? formatStat(comments) : "—";
+                            });
+                        })
+                        .catch(() => { /* key nahi hai — scraped text hi theek hai */ });
+                }
+            }
+
+            function startLegacyYouTubeFlow() {
+                fetch(`${API_BASE}/youtube-video-details?ids=${encodeURIComponent(videoIds.join(','))}`)
+                .then(res => {
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    return res.json();
+                })
+                .then(data => {
+                    if (data.items && data.items.length > 0) {
+                        renderYouTubeCards(data.items);
+                    } else {
+                        throw new Error("No items returned from YouTube API");
+                    }
+                })
+                .catch(err => {
+                    console.error("YouTube Data API failed, falling back to backend:", err);
+                    // Fallback to backend /youtube-videos endpoint
+                    fetch(`${API_BASE}/youtube-videos?type=videos&page=1&limit=50`)
+                        .then(res => res.json())
+                        .then(data => {
+                            if (data.success && data.videos && data.videos.length > 0) {
+                                // Convert backend format to YouTube API format for renderYouTubeCards
+                                const items = data.videos.map(v => ({
+                                    id: v.id,
+                                    snippet: {
+                                        title: v.title,
+                                        channelTitle: v.creator || v.username || "Omari.to",
+                                        thumbnails: {
+                                            high: { url: v.thumbnail },
+                                            medium: { url: v.thumbnail }
+                                        }
+                                    },
+                                    contentDetails: { duration: v.duration ? `PT${v.duration}S` : "" },
+                                    statistics: {
+                                        viewCount: v.views || 0,
+                                        likeCount: v.likes || 0,
+                                        commentCount: v.comments || 0
+                                    }
+                                }));
+                                renderYouTubeCards(items);
+                            } else {
+                                grid.innerHTML = '<p style="grid-column: 1/-1; text-align:center; color:#888; padding:30px;">Live YouTube videos nahi milin. Kuch der baad dobara koshish karein.</p>';
+                            }
+                        })
+                        .catch(err2 => {
+                            console.error("Backend YouTube API also failed:", err2);
+                            grid.innerHTML = '<p style="grid-column: 1/-1; text-align:center; color:#888; padding:30px;">Live YouTube videos load karne mein masla aaya.</p>';
+                        });
+                });
+            }
+
+            // Videos tab: sirf regular YouTube videos (Shorts nahi)
+            fetch(`${API_BASE}/youtube-channel-videos?creator=${encodeURIComponent(selectedCharacter)}&type=videos`)
+                .then(res => {
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    return res.json();
+                })
+                .then(data => {
+                    const videos = (data && data.success && Array.isArray(data.videos)) ? data.videos : [];
+                    // Safety net: koi bhi Short nikal do jo galti se aa gaye hon
+                    const regularOnly = videos.filter(function (v) { return !v.isShort; });
+                    if (regularOnly.length > 0) {
+                        renderChannelCards(regularOnly);
+                        console.log("[YouTube Videos] Rendered", regularOnly.length, "regular videos");
+                        enrichChannelStats(regularOnly);
+                    } else {
+                        startLegacyYouTubeFlow();
+                    }
+                })
+                .catch(err => {
+                    console.error("Channel scrape endpoint failed, legacy flow:", err);
+                    startLegacyYouTubeFlow();
+                });
+
+
+
+        }
+
+        // ==================== SHORTS TAB (TikTok Videos) ====================
+
+        // Local placeholder shown when no thumbnail can load. A single
+        // failed image must NEVER fail the whole grid.
+        const SHORTS_PLACEHOLDER = "data:image/svg+xml;utf8," + encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="640">' +
+            '<rect width="100%" height="100%" fill="#161823"/>' +
+            '<text x="50%" y="50%" fill="#8a8b91" font-family="sans-serif" font-size="22" text-anchor="middle">TikTok Video</text>' +
+            '</svg>'
+        );
+
+        function buildShortsCard(video) {
+            // USER REQUEST: sab videos dikhani hain — audio-only/photo-mode wali
+            // ko skip NAHI karte. Pehle ye filter duration=0 wali videos ko
+            // chupchap hata deta tha jisse kuch TikTok videos gayab ho jati thin.
+            // Play click par /tiktok-play on-demand URL fetch karta hai.
+            const card = document.createElement("div");
+            card.className = "card";
+
+            const thumbWrap = document.createElement("div");
+            thumbWrap.className = "card-thumb";
+
+            const img = document.createElement("img");
+            img.alt = "thumbnail";
+            img.loading = "lazy";
+            img.style.aspectRatio = "9/16";
+            img.style.objectFit = "cover";
+
+            // Fallback chain (image-only, never touches the grid):
+            // 1) stored thumbnail URL  2) backend proxy with retry flag
+            //    (forces tikwm refresh)  3) alternate proxy without retry
+            //    4) local placeholder
+            img.onerror = () => {
+                console.log('[Thumbnail] Image failed for video:', video.id, 'attempt:', img.dataset.fbAttempt || 1);
+                
+                if (!img.dataset.fb1) {
+                    img.dataset.fb1 = "1";
+                    console.log('[Thumbnail] Trying backend proxy with retry=1');
+                    img.src = `${API_BASE}/tiktok-thumbnail?id=${encodeURIComponent(video.id)}&retry=1`;
+                } else if (!img.dataset.fb2) {
+                    img.dataset.fb2 = "1";
+                    console.log('[Thumbnail] Trying backend proxy without retry');
+                    img.src = `${API_BASE}/tiktok-thumbnail?id=${encodeURIComponent(video.id)}`;
+                } else if (!img.dataset.fb3) {
+                    img.dataset.fb3 = "1";
+                    console.log('[Thumbnail] Using placeholder as final fallback');
+                    img.src = SHORTS_PLACEHOLDER;
+                }
+            };
+
+            // Use backend proxy as primary source for ALL TikTok thumbnails.
+            // Direct CDN URLs are IP-bound, signed, and may fail for end users.
+            // The proxy fetches a fresh signed URL on each request.
+            img.src = `${API_BASE}/tiktok-thumbnail?id=${encodeURIComponent(video.id)}`;
+
+            thumbWrap.appendChild(img);
+
+            // Duration badge (real stored value)
+            if (video.duration) {
+                const badge = document.createElement("span");
+                badge.className = "duration-badge";
+                badge.textContent = formatDuration(video.duration);
+                thumbWrap.appendChild(badge);
+            }
+
+            // Body: title + creator + compact stats (real DB values)
+            const body = document.createElement("div");
+            body.className = "card-body";
+
+            const title = document.createElement("div");
+            title.className = "card-title";
+            title.textContent = video.title || "TikTok Video";
+
+            const creator = document.createElement("div");
+            creator.className = "card-creator";
+            // Video ki ASLI username DB se — Years/Events views mein per-creator
+            // cards par sahi handle dikhta hai (@omari.to / @dilandyalieva / ...)
+            creator.textContent = "@" + (video.username || currentCreator.tiktokUsername);
+
+            const stats = document.createElement("div");
+            stats.className = "card-stats";
+            stats.innerHTML = `
+                <span>👁 ${formatStat(video.views)}</span>
+                <span>❤ ${formatStat(video.likes)}</span>
+                <span>💬 ${formatStat(video.comments)}</span>
+            `;
+
+            body.appendChild(title);
+            body.appendChild(creator);
+            body.appendChild(stats);
+
+            // Hover stats overlay — actual stored TikTok values only
+            const overlay = document.createElement("div");
+            overlay.className = "card-overlay";
+            overlay.innerHTML = `
+                <div class="ov-title">STATISTICS</div>
+                <div class="ov-row"><span>Views</span><span>${formatStat(video.views)}</span></div>
+                <div class="ov-row"><span>Likes</span><span>${formatStat(video.likes)}</span></div>
+                <div class="ov-row"><span>Comments</span><span>${formatStat(video.comments)}</span></div>
+                <div class="ov-row"><span>Shares</span><span>${video.shares ? formatStat(video.shares) : "—"}</span></div>
+                <div class="ov-row"><span>Duration</span><span>${formatDuration(video.duration) || "—"}</span></div>
+                <div class="ov-play">▶ Watch Now</div>
+            `;
+
+            card.appendChild(thumbWrap);
+            card.appendChild(body);
+            card.appendChild(overlay);
+
+            // Click -> dedicated player page (exact TikTok video by real id)
+            card.onclick = () => {
+                window.location.href = `/Codes/player.html?type=tiktok&id=${encodeURIComponent(video.id)}`;
+            };
+
+            return card;
+        }
+
+        let currentPage = 1;
+        let hasMoreVideos = true;
+        let isLoadingMore = false;
+
+        // USER FIX: Shorts section HAMESHA sirf @omari.to ki TikTok videos
+        // dikhata hai — creator filter (Dylan/Sufiya) ka asar NAHI padta.
+        // "kisi ki bhi nahi" — isliye handle yahan FIXED hai.
+        const SHORTS_FIXED_HANDLE = "omari.to";
+
+        async function showShorts(event) {
+            document.querySelectorAll(".tabs button").forEach(btn => btn.classList.remove("active"));
+            event.target.classList.add("active");
+
+            document.getElementById("videosSection").style.display = "none";
+            document.getElementById("shortsSection").style.display = "block";
+            document.getElementById("yearSection").style.display = "none";
+            document.getElementById("eventSection").style.display = "none";
+
+            const shortsGrid = document.getElementById("shortsGrid");
+            const shortsLoader = document.getElementById("shortsLoader");
+
+            // Reset pagination if this is a fresh load (not loading more)
+            if (shortsGrid.children.length === 0) {
+                currentPage = 1;
+                hasMoreVideos = true;
+            }
+
+            if (isLoadingMore) return;
+            isLoadingMore = true;
+
+            if (currentPage === 1) {
+                shortsLoader.innerText = `Loading TikTok Grid for @${SHORTS_FIXED_HANDLE}...`;
+            } else {
+                shortsLoader.innerText = `Loading more videos...`;
+            }
+
+            // (A) API request failure (network / non-200 / non-JSON)
+            let data;
+            try {
+                // Build API URL with optional playlist filter and pagination
+                // NOTE: username hamesha omari.to (fixed) — creator filter ignore
+                let apiUrl = `${API_BASE}/tiktok-grid-videos?username=${SHORTS_FIXED_HANDLE}&page=${currentPage}&limit=20`;
+                if (selectedPlaylistId) {
+                    apiUrl += `&playlistId=${encodeURIComponent(selectedPlaylistId)}`;
+                }
+                
+                const res = await fetch(apiUrl);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                data = await res.json();
+            } catch (error) {
+                console.error("TikTok grid API request failed:", error);
+                shortsLoader.innerText = "Failed To Load TikTok Videos";
+                isLoadingMore = false;
+                return;
+            }
+
+            shortsLoader.innerText = "";
+            isLoadingMore = false;
+
+            // (B) backend answered but reported an error
+            if (!data || data.success !== true || !Array.isArray(data.videos)) {
+                shortsLoader.innerText = "Could not load TikTok grid at the moment.";
+                return;
+            }
+
+            // Update pagination state
+            hasMoreVideos = data.hasMore !== false;
+
+            // (B) valid response but zero videos for this account
+            if (data.videos.length === 0) {
+                if (currentPage === 1) {
+                    if (selectedPlaylistId) {
+                        shortsLoader.innerText = `No videos found for ${selectedPlaylistName} yet. Run the playlist sync to populate.`;
+                    } else {
+                        shortsLoader.innerText = `No TikTok videos found for @${SHORTS_FIXED_HANDLE} yet. Sync chalao (Shorts > Refresh) ya TikTok videos abhi available nahi.`;
+                    }
+                }
+                return;
+            }
+
+            // (C) valid videos: render every card. Individual thumbnail
+            // failures are handled per-image by the fallback chain above.
+            // Skip audio-only videos (buildShortsCard returns null for them)
+            data.videos.forEach(video => {
+                try {
+                    const card = buildShortsCard(video);
+                    if (card) {
+                        shortsGrid.appendChild(card);
+                    }
+                } catch (renderErr) {
+                    console.error("Skipping one video card:", renderErr);
+                }
+            });
+
+            currentPage++;
+
+            // Setup infinite scroll observer on first load (attach immediately after first render)
+            if (currentPage === 2 && !window._scrollObserver) {
+                window._scrollObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting && hasMoreVideos && !isLoadingMore) {
+                            console.log('[InfiniteScroll] Sentinel visible, loading next page...');
+                            showShorts({ target: document.getElementById("shortsBtn") });
+                        }
+                    });
+                }, { rootMargin: '400px' });
+
+                const sentinel = document.getElementById('scrollSentinel');
+                if (sentinel) {
+                    window._scrollObserver.observe(sentinel);
+                    console.log('[InfiniteScroll] Observer attached to sentinel');
+                }
+            } else if (currentPage > 2 && window._scrollObserver) {
+                // Observer already attached, ensure it's still observing
+                const sentinel = document.getElementById('scrollSentinel');
+                if (sentinel) {
+                    window._scrollObserver.observe(sentinel);
+                }
+            }
+
+            // Show/hide loader based on hasMore state
+            if (!hasMoreVideos) {
+                shortsLoader.innerText = shortsGrid.children.length > 0 ? '' : shortsLoader.innerText;
+                shortsLoader.style.display = shortsGrid.children.length > 0 ? 'none' : 'block';
+                // Hide load more button when no more videos
+                const loadMoreBtn = document.getElementById('loadMoreBtn');
+                if (loadMoreBtn) loadMoreBtn.style.display = 'none';
+            } else {
+                shortsLoader.style.display = 'block';
+                // Show load more button as fallback for infinite scroll
+                const loadMoreBtn = document.getElementById('loadMoreBtn');
+                if (loadMoreBtn) loadMoreBtn.style.display = 'block';
+            }
+        }
+
+        // Manual load more function (fallback for infinite scroll)
+        window.loadMoreShorts = function() {
+            const btn = document.getElementById('loadMoreBtn');
+            if (btn) btn.disabled = true;
+            showShorts({ target: document.getElementById("shortsBtn") });
+            setTimeout(() => {
+                if (btn) btn.disabled = false;
+            }, 1000);
+        };
+
+        // Trigger manual TikTok sync
+        window.triggerTikTokSync = async function() {
+            const btn = document.getElementById('refreshShortsBtn');
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Syncing...';
+            }
+            try {
+                const res = await fetch(`${API_BASE}/tiktok-sync/trigger`, { method: 'POST' });
+                const data = await res.json();
+                if (data.success) {
+                    if (btn) btn.innerHTML = '<i class="fa-solid fa-check"></i> Synced!';
+                    // Reload the first page of shorts after sync
+                    setTimeout(() => {
+                        currentPage = 1;
+                        hasMoreVideos = true;
+                        shortsGrid.innerHTML = '';
+                        shortsLoader.innerText = 'Loading fresh videos...';
+                        showShorts({ target: document.getElementById("shortsBtn") });
+                    }, 3000); // Wait for sync to complete
+                } else {
+                    if (btn) btn.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Failed';
+                }
+            } catch (err) {
+                console.error('Sync trigger error:', err);
+                if (btn) btn.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Error';
+            } finally {
+                setTimeout(() => {
+                    if (btn) {
+                        btn.disabled = false;
+                        btn.innerHTML = '<i class="fa-solid fa-sync"></i> Refresh';
+                    }
+                }, 5000);
+            }
+        };
+
+        // ==================== BY YEAR + SPECIAL EVENTS VIEWS ====================
+        // Year menu → name click (?group=year) aur Events menu → name click
+        // (?group=event) yahan handle hota hai. Dono views me account ki SARI
+        // videos (TikTok DB + YouTube channel scrape) use hoti hain — sab REAL
+        // data, kuch bhi invent nahi hota.
+
+        // (A) Ek dafa creator ki sari videos fetch karo (cached) — TikTok (DB,
+        //     saare pages) + YouTube (channel scrape endpoint)
+        let _creatorVideosCache = null;
+        async function fetchCreatorVideos() {
+            if (_creatorVideosCache) return _creatorVideosCache;
+            const handle = currentCreator.tiktokUsername;
+            const ytCreator = selectedCharacter || "omar";
+
+            // TikTok: saare pages (limit=100, max 5 calls = 500 videos)
+            const tiktokVideos = [];
+            try {
+                for (let page = 1; page <= 5; page++) {
+                    const res = await fetch(`${API_BASE}/tiktok-grid-videos?username=${encodeURIComponent(handle)}&page=${page}&limit=100`);
+                    const data = await res.json();
+                    const list = (data && data.success && Array.isArray(data.videos)) ? data.videos : [];
+                    tiktokVideos.push(...list);
+                    if (list.length < 100) break;
+                }
+            } catch (e) { console.error("[Year/Event] TikTok fetch error:", e); }
+
+            // YouTube: channel scrape (30 regular + ~48 shorts)
+            let youtubeVideos = [];
+            try {
+                const res = await fetch(`${API_BASE}/youtube-channel-videos?creator=${encodeURIComponent(ytCreator)}`);
+                const data = await res.json();
+                if (data && data.success && Array.isArray(data.videos)) youtubeVideos = data.videos;
+            } catch (e) { console.error("[Year/Event] YouTube fetch error:", e); }
+
+            // SAFETY: agar dono fetch khaali aaye (server band tha / network
+            // glitch) to EMPTY result cache nahi hota — warna ye view reload
+            // tak khaali reh jata. Khaali ho to agli call dobara koshish karegi.
+            if (tiktokVideos.length > 0 || youtubeVideos.length > 0) {
+                _creatorVideosCache = { tiktokVideos, youtubeVideos };
+            }
+            return { tiktokVideos, youtubeVideos };
+        }
+
+        // (B) YouTube card builder (By Year / Events views ke liye) — YouTube
+        //     card style, click → player page
+        function buildYouTubeCard(item) {
+            const card = document.createElement("div");
+            card.className = "card";
+            const badge = item.duration
+                ? `<span class="duration-badge">${item.duration}</span>`
+                : (item.isShort ? `<span class="duration-badge" style="background:#ff2c55;">Short</span>` : "");
+            card.innerHTML = `
+                <div class="card-thumb">
+                    <img src="${item.thumbnail}" alt="thumbnail" loading="lazy">
+                    ${badge}
+                </div>
+                <div class="card-body">
+                    <div class="card-title">${item.title}</div>
+                    <div class="card-creator">▶ YouTube · Omari_to${item.viewsText ? " • " + item.viewsText + " views" : ""}</div>
+                    <div class="card-stats">
+                        <span>👁 ${item.viewsText || "—"}</span>
+                        <span>📅 ${item.publishedText || "—"}</span>
+                    </div>
+                </div>
+                <div class="card-overlay">
+                    <div class="ov-title">STATISTICS</div>
+                    <div class="ov-row"><span>Views</span><span>${item.viewsText || "—"}</span></div>
+                    <div class="ov-row"><span>Published</span><span>${item.publishedText || "—"}</span></div>
+                    <div class="ov-row"><span>Duration</span><span>${item.duration || "—"}</span></div>
+                    <div class="ov-play">▶ Watch Now</div>
+                </div>
+            `;
+            card.onclick = () => {
+                window.location.href = `/Codes/player.html?type=youtube&id=${encodeURIComponent(item.id)}`;
+            };
+            return card;
+        }
+
+        // (C) YouTube ka publish year publishedText ("1mo ago") se approximate
+        //     nikalte hain — exact date API key ke bina available nahi hoti.
+        //     Units: s/m/h/d/w/mo/y (mo=month, y=year) — "mo" ko "m" (minute)
+        //     se pehle check karna zaroori hai warna 1mo = 1 minute ho jata!
+        function youtubeYear(item) {
+            const txt = String(item.publishedText || "");
+            const m = txt.match(/(\d+)\s*(seconds?|minutes?|hours?|days?|weeks?|months?|years?|sec|min|hr|mo|w|d|y|m|h|s)\s*ago/i);
+            if (!m) return null;
+            const n = Number(m[1]);
+            const u = m[2].toLowerCase();
+            const mins = { second: 1 / 60, sec: 1 / 60, s: 1 / 60, minute: 1, min: 1, m: 1,
+                hour: 60, hr: 60, h: 60, day: 1440, d: 1440, week: 10080, w: 10080,
+                month: 43800, mo: 43800, months: 43800, year: 525600, y: 525600, years: 525600 }[u];
+            if (!mins) return null;
+            return saneYear(new Date(Date.now() - n * mins * 60000).getFullYear());
+        }
+
+        // (D) TikTok ka exact year DB createTime se (asli upload date).
+        //     SAB formats handle: Date-ISO string, unix SECONDS number/string,
+        //     milliseconds number — warna purani synced videos ka year null
+        //     aata tha aur wo By Year view se GAYAB ho jati thin.
+        function tiktokYear(video) {
+            const ct = video.createTime;
+            if (!ct) return null;
+            // Number: unix seconds (< 10^12) ya milliseconds
+            if (typeof ct === "number" || (typeof ct === "string" && /^\d{9,13}$/.test(ct.trim()))) {
+                let n = Number(ct);
+                if (n < 1e12) n *= 1000;            // seconds → ms
+                const dn = new Date(n);
+                return isNaN(dn.getTime()) ? null : saneYear(dn.getFullYear());
+            }
+            // ISO/date string
+            const d = new Date(ct);
+            return isNaN(d.getTime()) ? null : saneYear(d.getFullYear());
+        }
+
+        // SAFETY: TikTok 2016 se pehle ka platform hai — 2010 se purana year
+        // matlab ghalat date cast hui hai (unix-seconds → 1970 wala case).
+        // Aisi videos "Purani Videos" section mein chali jati hain, gayab nahi hotin.
+        function saneYear(y) { return (y && y >= 2010 && y <= new Date().getFullYear() + 1) ? y : null; }
+
+        // (E) Tab UI switch helper — 4 sections me se sirf ek zinda
+        function switchTab(btnId, sectionId) {
+            document.querySelectorAll(".tabs button").forEach(btn => btn.classList.remove("active"));
+            const btn = document.getElementById(btnId);
+            if (btn) btn.classList.add("active");
+            ["videosSection", "shortsSection", "yearSection", "eventSection"].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = (id === sectionId) ? "block" : "none";
+            });
+        }
+
+        // (F) BY YEAR VIEW — year-wise sections (2026 → 2025 → ...), har section
+        //     me us saal ki videos (TikTok exact year, YouTube approximate)
+        async function showByYear(eventObj) {
+            switchTab("byYearBtn", "yearSection");
+            if (eventObj && eventObj.target && eventObj.target.classList) eventObj.target.classList.add("active");
+
+            const wrap = document.getElementById("yearGroups");
+            document.getElementById("yearTitle").innerText = currentCreator.name + " - Videos By Year";
+            wrap.innerHTML = `<div class="group-empty-note">Loading videos by year...</div>`;
+
+            const { tiktokVideos, youtubeVideos } = await fetchCreatorVideos();
+
+            // Year → {tiktok: [], youtube: []} — jis video ka year na mile wo
+            // yearless bucket mein jayegi (sab kuch dikhana hai, kuch chhupana nahi)
+            const byYear = new Map();
+            const bump = (y) => { if (!byYear.has(y)) byYear.set(y, { tiktok: [], youtube: [] }); return byYear.get(y); };
+            const yearless = { tiktok: [], youtube: [] };
+            tiktokVideos.forEach(v => {
+                const y = tiktokYear(v);
+                if (y) bump(y).tiktok.push(v); else yearless.tiktok.push(v);
+            });
+            youtubeVideos.forEach(v => {
+                const y = youtubeYear(v);
+                if (y) bump(y).youtube.push(v); else yearless.youtube.push(v);
+            });
+
+            // Newest year first
+            const years = [...byYear.keys()].sort((a, b) => b - a);
+            if (years.length === 0 && yearless.tiktok.length + yearless.youtube.length === 0) {
+                wrap.innerHTML = `<div class="group-empty-note">Is account ki videos abhi sync nahi huin — Shorts tab se Refresh/Sync chalayen.</div>`;
+                return;
+            }
+
+            const addSection = (label, group, yKey) => {
+                const total = group.tiktok.length + group.youtube.length;
+                if (total === 0) return;
+                const heading = document.createElement("h2");
+                heading.className = "year-heading";
+                heading.innerHTML = `<span>${label}</span><span class="year-count">${total} video${total > 1 ? "s" : ""}</span><span class="year-line"></span>`;
+                heading.dataset.year = yKey;
+                wrap.appendChild(heading);
+
+                const grid = document.createElement("div");
+                grid.className = "video-grid";
+                group.youtube.forEach(item => grid.appendChild(buildYouTubeCard(item)));
+                group.tiktok.forEach(v => { const c = buildShortsCard(v); if (c) grid.appendChild(c); });
+                wrap.appendChild(grid);
+            };
+
+            wrap.innerHTML = "";
+            years.forEach(y => addSection(y, byYear.get(y), y));
+            // Year na mile wali videos bhi sab se neeche SHOW hongi
+            addSection("Purani Videos (year nahi mili)", yearless, "yearless");
+        }
+
+        // (G) EVENTS list — keyword matching REAL video title/description/hashtags
+        //     par hoti hai; count 0 wale events chip mein show nahi hote
+        const EVENT_KEYWORDS = [
+            { name: "Halloween",        icon: "🎃", kw: ["halloween", "spooky", "pumpkin"] },
+            { name: "Christmas",        icon: "🎄", kw: ["christmas", "xmas", "santa", "jingle"] },
+            { name: "New Year",         icon: "🎆", kw: ["new year", "newyear", "firework"] },
+            { name: "Ramadan",          icon: "🌙", kw: ["ramadan", "iftar", "roza"] },
+            { name: "Eid",              icon: "🕌", kw: ["eid", "chand raat"] },
+            { name: "Independence Day", icon: "🎉", kw: ["independence", "azadi", "14 august", "jashn", "flag"] },
+            { name: "Birthday",         icon: "🎂", kw: ["birthday", "happy bday"] },
+            { name: "Valentine",        icon: "💘", kw: ["valentine", "14 february"] },
+            { name: "Qatar Trip",       icon: "🇶🇦", kw: ["qatar", "doha"] },
+            { name: "Food / Chef",      icon: "🧑‍🍳", kw: ["food", "recipe", "chef", "cook"] },
+            { name: "Music / Song",     icon: "🎵", kw: ["song", "music", "official", "lyrics", "remix"] }
+        ];
+
+        // (H) EVENTS VIEW — pehle event chips (counts ke saath), click par us
+        //     event ki videos (TikTok + YouTube dono)
+        let _activeEvent = "__all__";
+        async function showEvents(eventObj) {
+            switchTab("eventsBtn", "eventSection");
+            if (eventObj && eventObj.target && eventObj.target.classList) eventObj.target.classList.add("active");
+
+            const chipsWrap = document.getElementById("eventChips");
+            const gridWrap = document.getElementById("eventGrid");
+            document.getElementById("eventTitle").innerText = currentCreator.name + " - Special Events";
+            gridWrap.innerHTML = `<div class="group-empty-note">Loading events...</div>`;
+
+            const { tiktokVideos, youtubeVideos } = await fetchCreatorVideos();
+
+            // Har event ka REAL count nikalo (title + description + hashtags)
+            const counts = EVENT_KEYWORDS.map(ev => {
+                const tt = tiktokVideos.filter(v => {
+                    const hay = [v.title, v.description, (v.hashtags || []).map(h => h.name || h).join(" ")]
+                        .join(" ").toLowerCase();
+                    return ev.kw.some(k => hay.includes(k));
+                });
+                const yt = youtubeVideos.filter(v => {
+                    const hay = String(v.title || "").toLowerCase();
+                    return ev.kw.some(k => hay.includes(k));
+                });
+                return { ...ev, tiktok: tt, youtube: yt, total: tt.length + yt.length };
+            });
+
+            // Chips render — sirf events jinke paas videos hain (+ All chip)
+            chipsWrap.innerHTML = "";
+            const mkChip = (label, icon, count, key) => {
+                const chip = document.createElement("button");
+                chip.className = "event-chip" + (_activeEvent === key ? " active" : "");
+                chip.innerHTML = `${icon ? icon + " " : ""}${label} <span class="chip-count">${count}</span>`;
+                chip.onclick = () => { _activeEvent = key; renderEventGrid(); [...chipsWrap.children].forEach(c => c.classList.remove("active")); chip.classList.add("active"); };
+                chipsWrap.appendChild(chip);
+            };
+            const grandTotal = tiktokVideos.length + youtubeVideos.length;
+            mkChip("All Videos", "🎬", grandTotal, "__all__");
+            counts.filter(ev => ev.total > 0).forEach(ev => mkChip(ev.name, ev.icon, ev.total, ev.name));
+
+            if (counts.every(ev => ev.total === 0)) {
+                gridWrap.innerHTML = `<div class="group-empty-note">Is account ki videos mein abhi koi event keyword match nahi hua — Shorts tab se Sync chalane ke baad phir dekhein.</div>`;
+                return;
+            }
+
+            function renderEventGrid() {
+                gridWrap.innerHTML = "";
+                const sel = counts.find(ev => ev.name === _activeEvent);
+                const list = sel ? { youtube: sel.youtube, tiktok: sel.tiktok }
+                                 : { youtube: youtubeVideos, tiktok: tiktokVideos };
+                if (list.youtube.length + list.tiktok.length === 0) {
+                    gridWrap.innerHTML = `<div class="group-empty-note">Is event ki videos nahi mili.</div>`;
+                    return;
+                }
+                const grid = document.createElement("div");
+                grid.className = "video-grid";
+                list.youtube.forEach(item => grid.appendChild(buildYouTubeCard(item)));
+                list.tiktok.forEach(v => { const c = buildShortsCard(v); if (c) grid.appendChild(c); });
+                gridWrap.appendChild(grid);
+            }
+            renderEventGrid();
+        }
+
+        // DEFAULT LOAD: group=year → By Year view, group=event → Events view,
+        // creator filter → Shorts tab (TikTok videos), warna Videos tab (YouTube)
+        if (params.get("group") === "year") {
+            showByYear({ target: document.getElementById("byYearBtn") });
+        } else if (params.get("group") === "event") {
+            showEvents({ target: document.getElementById("eventsBtn") });
+        } else if (hasCreatorFilter) {
+            showShorts({ target: document.getElementById("shortsBtn") });
+        } else {
+            showVideos({ target: document.getElementById("videosBtn") });
+        }
+
+    </script>
+
+</body>
+
+</html>
+
